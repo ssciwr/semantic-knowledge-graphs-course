@@ -1,0 +1,29 @@
+# Marp build output
+dist/
+build/
+slides/*.html
+slides/*.pdf
+slides/*.pptx
+
+# Node (marp-cli via npm/npx)
+node_modules/
+npm-debug.log*
+.npm/
+
+# Python (hands-on code)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
