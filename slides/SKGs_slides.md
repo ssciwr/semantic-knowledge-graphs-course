@@ -87,18 +87,19 @@ framework also allows higher-level information fusion. -->
 <div class="small">
 
 1. About data and data formats
-    - Unstructured data, structured data, relational data, graph data, metadata, linked data
-<!-- CSV, JSON, identifiers, metadata, relationships between data entities -->
+<!--Unstructured data, structured data, relational data, graph data, metadata, linked data
+CSV, JSON, identifiers, metadata, relationships between data entities -->
 2. About knowledge graphs
-    - From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs)
-<!-- RDF, ontologies, SPARQL, or knowledge graphs -->
+<!-- From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs)
+RDF, ontologies, SPARQL, or knowledge graphs -->
 3. Working with SKGs
-    - Data formats, loading SKGs, displaying SKGs, querying SKGs, cypher language
+<!-- Data formats, loading SKGs, displaying SKGs, querying SKGs, cypher language -->
 4. Building SKGs
-    - Data source, data schema, ontology
-5. Enhancing AI systems with SKGs
-    - An identifier without an SKG, how to integrate SKGs, an identifier with an SKG, evaluating the result: When and when not to use an SKG?
+<!-- Data source, data schema, ontology -->
+5. Enhancing AI systems with SKGs  
+<!-- An identifier without an SKG, how to integrate SKGs, an identifier with an SKG, evaluating the result: When and when not to use an SKG? -->
 6. Examples of SKGs in AI applications
+<!-- something -->
 7. Summary
 
 </div>
@@ -109,27 +110,110 @@ framework also allows higher-level information fusion. -->
 
 - Unstructured data: Information not readily accessible
 
-![center](../assets/unstructured-data.svg)
+<div data-marpit-fragment>
 
-&rArr; The *semantic information* (meaning of the data) not represented in machine-readable format
+![center](assets/unstructured-data.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The content is not machine-interpretable
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+TXT, DOCX, PDF, JPEG, PNG, TIFF, BMP, MP3, WAV, FLAC, MP4, AVI, MOV, MKV
+```
+
+</div>
 
 ---
 
 # About data and data formats
 
-- Structured data
+- Semi-structured data: Data is organized by keys and tags without a fixed schema
+
+<div data-marpit-fragment>
+
+![center](assets/semi-structured-data.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Structure is machine-readable but fields can vary and have no defined meaning
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+JSON, XML
+```
+
+</div>
 
 ---
 
 # About data and data formats
 
-- Relational data
+- Structured data: Data is organized according to a defined *schema*
+
+<div data-marpit-fragment>
+
+![center](assets/structured-data.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Fields and types are machine-readable, but their meaning is not
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+CSV, TSV, XLSX, relational databases (SQL), HDF5, NetCDF
+```
+
+</div>
+
+<!--CSV and TSV have columns but don't store types or a schema; the reader has to infer or document them = metadata -->
 
 ---
 
 # About data and data formats
 
-- Graph data, metadata, linked data
+- Relational data: Structured data in tables with relationships between the tables (linked keys)
+
+<div data-marpit-fragment>
+
+![center](assets/relational-data.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Links between tables machine-readable, but their meaning is not
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+PostgreSQL, MySQL and SQLite databases
+```
+</div>
+
+---
+
+# About data and data formats
+
+- Graph data:
 
 ---
 
@@ -150,7 +234,7 @@ framework also allows higher-level information fusion. -->
 
 # Linked open data
 
-![](../assets/5-star_deployment_scheme_for_Open_Data.png)
+![](assets/5-star_deployment_scheme_for_Open_Data.png)
 
 - ★ Available on the web under an open license: ie. `pdf`
 - ★★ Machine-readable, structured data: e.g. `spreadsheet`
