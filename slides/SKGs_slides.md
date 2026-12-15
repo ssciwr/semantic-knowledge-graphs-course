@@ -1,6 +1,6 @@
 ---
 marp: true
-footer: 'Ulusoy, 10/2026'
+footer: 'Ulusoy, 01/2027'
 paginate: true
 style: |
   :root { --title-color: #23395d; --side-margin: 50px; }
@@ -62,7 +62,7 @@ style: |
   section.cols.intro > p:has(img) ~ p:has(img) { grid-row: 2 / -1; }
   .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: start; }
   .two img { max-width: 100%; }
-  .small { font-size: 0.65em; line-height: 1.3; }
+  .small { font-size: 0.85em; line-height: 1.3; }
   .small p { margin: 0; }
 
 ---
@@ -84,45 +84,73 @@ framework also allows higher-level information fusion. -->
 
 # Overview
 
+<div class="small">
+
 1. About data and data formats
-  1. Unstructured data
-  1. Structured data
-  1. Relational data
-  1. Graph data
-  1. Metadata
-  1. Linked data
-# CSV, JSON, identifiers, metadata, relationships between data entities
-1. About knowledge graphs
-  1. From a graph to a knowledge graph
-  1. Semantic layer
-  1. Ontologies
-  1. Semantic knowledge graphs (SKGs)
-# RDF, ontologies, SPARQL, or knowledge graphs 
-1. Working with SKGs
-  1. Data formats
-  1. Loading SKGs
-  1. Displaying SKGs
-  1. Querying SKGs: Cypher language
-1. Building SKGs
-  1. Data sources
-  1. Data schema
-  1. Ontology
-  1. Build the graph
-1. Enhancing AI systems with SKGs
-  1. An identifier without an SKG
-  1. How to integrate SKGs
-  1. An identifier with an SKG
-  1. Evaluating the result: When and when not to use an SKG?
-1. Examples of SKGs in AI applications
-1. Summary
+    - Unstructured data, structured data, relational data, graph data, metadata, linked data
+<!-- CSV, JSON, identifiers, metadata, relationships between data entities -->
+2. About knowledge graphs
+    - From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs)
+<!-- RDF, ontologies, SPARQL, or knowledge graphs -->
+3. Working with SKGs
+    - Data formats, loading SKGs, displaying SKGs, querying SKGs, cypher language
+4. Building SKGs
+    - Data source, data schema, ontology
+5. Enhancing AI systems with SKGs
+    - An identifier without an SKG, how to integrate SKGs, an identifier with an SKG, evaluating the result: When and when not to use an SKG?
+6. Examples of SKGs in AI applications
+7. Summary
+
+</div>
 
 ---
+
+# About data and data formats
+
+- Unstructured data: Information not readily accessible
+
+![center](../assets/unstructured-data.svg)
+
+&rArr; The *semantic information* (meaning of the data) not represented in machine-readable format
+
+---
+
+# About data and data formats
+
+- Structured data
+
+---
+
+# About data and data formats
+
+- Relational data
+
+---
+
+# About data and data formats
+
+- Graph data, metadata, linked data
+
+---
+
+# About data and data formats
+
+- Metadata
+
+---
+
+# About data and data formats
+
+- Linked data
+
+---
+
 
 <!-- _class: cols -->
 
 # Linked open data
 
-![](assets/5-star_deployment_scheme_for_Open_Data.png)
+![](../assets/5-star_deployment_scheme_for_Open_Data.png)
 
 - ★ Available on the web under an open license: ie. `pdf`
 - ★★ Machine-readable, structured data: e.g. `spreadsheet`
