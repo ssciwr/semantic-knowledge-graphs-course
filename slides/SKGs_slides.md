@@ -90,8 +90,7 @@ framework also allows higher-level information fusion. -->
 <!--Unstructured data, structured data, relational data, graph data, metadata, linked data
 CSV, JSON, identifiers, metadata, relationships between data entities -->
 2. About knowledge graphs
-<!-- From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs)
-RDF, ontologies, SPARQL, or knowledge graphs -->
+<!-- From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs) -->
 3. Working with SKGs
 <!-- Data formats, loading SKGs, displaying SKGs, querying SKGs, cypher language -->
 4. Building SKGs
@@ -213,19 +212,76 @@ PostgreSQL, MySQL and SQLite databases
 
 # About data and data formats
 
-- Graph data:
+- Graph data: Organized into nodes (entities) and edges (relationships)
+
+<div data-marpit-fragment>
+
+![center](assets/graph-data.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Relationships are explicit and machine-readable, but their meaning is not necessarily defined
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+GraphML, Turtle (TTL), JSON-LD, RDF/XML (RDF, OWL)
+```
+</div>
 
 ---
 
 # About data and data formats
 
-- Metadata
+- Metadata: data describing other data (its content, structure, meaning, origin, context)
+
+<div data-marpit-fragment>
+
+![center](assets/metadata.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Metadata adds meaning to the data and can be machine-interpretable if using shared vocabulary
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+Dublin Core, DataCite (XML, JSON), Croissant (JSON-LD), CITATION.cff (YAML), TEI header (XML)
+```
+</div>
 
 ---
 
 # About data and data formats
 
-- Linked data
+- Linked data: Data with standardized identifiers (URIs) and vocabularies, linked across datasets on the web
+
+<div data-marpit-fragment>
+
+![center](assets/linked-data.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Relationships and their meaning machine-readable
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+TTL, RDF, JSON-LD
+```
+</div>
 
 ---
 
@@ -236,13 +292,33 @@ PostgreSQL, MySQL and SQLite databases
 
 ![](assets/5-star_deployment_scheme_for_Open_Data.png)
 
-- ★ Available on the web under an open license: ie. `pdf`
-- ★★ Machine-readable, structured data: e.g. `spreadsheet`
-- ★★★ Non-proprietary, open formats: e.g. `csv`
-- ★★★★ URIs to identify things: use URIs, `rdf`
-- ★★★★★ Linked to other data for context: e.g. `rdf`
+- ★ Available on the web under an open license: OL (open license)
+- ★★ Machine-readable, structured data: RE (machine-readable)
+- ★★★ Non-proprietary, open formats: OF (open format)
+- ★★★★ URIs to identify things: URI (uniform resource identifier)
+- ★★★★★ Linked to other data for context: LD (linked data)
 
-<!-- _footer: 'Ulusoy, 10/2026 · Image: M. Hausenblas, J. G. Kim, five-star Linked Open Data rating system by T. Berners-Lee, [5stardata.info](http://5stardata.info/en/), CC0, via [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=64408651)' -->
+<!-- Linked data = how data is connected; open data = who may use it. Linked open data is both. Linked data can be closed, e.g. an internal hospital graph. Research data: csv on Zenodo with a CC BY license = 3 stars -->
+
+<!-- _footer: 'Ulusoy, 01/2027 · Image: M. Hausenblas, J. G. Kim, five-star Linked Open Data rating system by T. Berners-Lee, [5stardata.info](http://5stardata.info/en/), CC0, via [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=64408651)' -->
+
+---
+
+# About knowledge graphs
+
+- A plain graph: only nodes and edges, without names or types
+
+<div data-marpit-fragment>
+
+![center](assets/simple-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Shows what is connected, but not what it is or why (*data only*)
+
+</div>
 
 ---
 
@@ -258,6 +334,218 @@ Graphs are natural ways to express that.
 
 ![height=330px](assets/12.png)
 
+
+---
+
+# About knowledge graphs
+
+- A knowledge graph: nodes are real things with a type, edges are named, directed relationships
+
+<div data-marpit-fragment>
+
+![center](assets/knowledge-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Each edge states a fact, but to a machine the names are still only text
+&rArr; Stores **knowledge** in the form of a graph (*data + information*)
+
+</div>
+
+---
+
+# About knowledge graphs
+
+- Each edge is a statement about the world, and statements can be combined to draw conclusions
+
+<div data-marpit-fragment>
+
+![center](assets/why-knowledge-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; We can draw this conclusion, but a machine needs the semantic layer to do so
+&rArr; "things, not strings" (google): search for the real-world thing, not just the matching text, builds on semantic networks in AI and the Semantic Web
+</div>
+
+---
+
+# About knowledge graphs
+
+- The semantic layer: describes what the types and relationships in the data mean
+
+<div data-marpit-fragment>
+
+![center](assets/semantic-layer.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Machines can use the meaning: combine sources and find facts nobody entered
+
+</div>
+
+<!-- Two layers: the data stays as it is, the layer on top says what it means (Ada is a person, London is a city, a city is a place). Shared meaning: three sources use three names for the same relationship; mapping them to one shared term makes them compatible. Better answers: the data says Ada and Alan were born in London, and London is in the UK, but nothing says they were born in the UK. The semantic layer adds the rule that born_in and located_in can be combined. How this is written down formally: the ontology, next slide. -->
+
+---
+
+# About knowledge graphs
+
+- The ontology: formal definition of the types, relationships and rules of a domain
+
+<div data-marpit-fragment>
+
+![center](assets/ontology.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The meaning is written down once, in a language machines can reason with
+&rArr; Separate from data and information
+
+</div>
+
+<div data-marpit-fragment>
+
+```
+RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
+```
+
+</div>
+
+<!-- The ontology is the part of the semantic layer that defines the meaning formally. It contains no data: no Ada, no London, only what persons and places are in general. Classes: is_a forms a hierarchy, so whatever holds for a place also holds for a city. Relationships: born_in goes from a person to a place. Rules: this one gives Ada born_in UK. In practice: reuse an existing ontology before writing your own. -->
+
+---
+
+# About knowledge graphs
+
+- Ontology example: the term *mitochondrion* in the Gene Ontology (GO)
+
+<div data-marpit-fragment>
+
+![center](assets/ontology-file.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; A text file that people and machines can read, with a stable ID for every term
+
+</div>
+
+<!-- Excerpt, shortened: the real entry also has synonyms, cross-references and a longer definition. Everything after "!" is a comment for people; machines only use the ID. Class: a mitochondrion is an organelle. Relationship: it is part of the cytoplasm. Rule: part_of is transitive. In GO the cytoplasm is part_of "intracellular anatomical structure" (GO:0005622), the inside of the cell, so a mitochondrion is part of that too, although its entry does not say so. Same idea as born_in and located_in. No data in here: which proteins sit in the mitochondrion is stored separately, as annotations. -->
+
+<!-- _footer: 'Ulusoy, 01/2027 · Gene Ontology, release 2026-07-26, excerpt shortened, [geneontology.org](https://geneontology.org), CC BY 4.0' -->
+
+---
+
+# About knowledge graphs
+
+- Ontology example: *cities* and *birthplaces* in schema.org
+
+<div data-marpit-fragment>
+
+![center](assets/ontology-file-schema-org.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Same building blocks in another file format: Turtle, with a URI for every term
+
+</div>
+
+<!-- Excerpt, shortened: the real entries have more lines, e.g. labels and links to equivalent terms in other ontologies. Class: a city is an administrative area, and an administrative area is a place, so a city is a place, as in our own ontology. Relationship: birthPlace is the shared term from the semantic layer slide; it goes from a person to a place. Rule: if London is contained in the UK, the UK contains London. schema.org has no rule that combines birthPlace and containedInPlace, so for "born in the UK" we would have to add our own. Compared with GO: schema.org is broad and shallow and often called a vocabulary; GO is deep and covers one domain. -->
+
+<!-- _footer: 'Ulusoy, 01/2027 · [schemaorg-current-https.ttl](https://schema.org/version/latest/schemaorg-current-https.ttl), accessed 2026-12-16, excerpt shortened' -->
+
+---
+
+# About knowledge graphs
+
+- Ontology in use: Croissant describes what the columns of `persons.csv` mean
+
+<div data-marpit-fragment>
+
+![center](assets/ontology-in-use-croissant.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The CSV stays as it is, the meaning is added in a separate file
+
+</div>
+
+<!-- Croissant is not a domain ontology like GO. It is a metadata format with a small vocabulary of its own for datasets, files and columns (prefix cr), and it takes the rest from schema.org (prefix sc, the same terms as schema: on the slides before). Class: every row of the table is a person. Column: city contains text. Meaning: city is the birthplace, not the place of residence; this is the mapping from the semantic layer slide, written as a file. Shortened: a real Croissant file also has the dataset description, the other columns, and where each column comes from. It does not turn the CSV into a graph. The BioCypher schema file later does a similar job: it maps input data to ontology terms. -->
+
+<!-- _footer: 'Ulusoy, 01/2027 · Own example, shortened, based on the [Croissant 1.0 specification](https://docs.mlcommons.org/croissant/docs/croissant-spec.html)' -->
+
+---
+
+# About knowledge graphs
+
+- A semantic knowledge graph (SKG): a knowledge graph combined with a semantic layer
+
+<div data-marpit-fragment>
+
+![center](assets/semantic-knowledge-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Answers include facts that follow from the data, not only those stored in it
+
+</div>
+
+<!-- Knowledge graph: the facts, as in nodes.csv and edges.csv. Semantic layer: what the types and relationships mean, written down in an ontology. Together: every node is linked to its class, and the rule is applied to the facts. The dashed edge is new: Ada born_in UK is not in the data, it follows from it. This is the conclusion we drew ourselves on the "Why knowledge?" slide; now the machine can draw it. In practice the nodes also carry shared identifiers such as wd:Q84, so that the graph can be connected to other sources. -->
+
+---
+
+# About knowledge graphs
+
+- SKGs are useful when data is spread over many sources and the connections matter
+
+<div data-marpit-fragment>
+
+![center](assets/skg-uses.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Worth the effort for diverse, connected data; a single table needs no graph
+
+</div>
+
+<!-- Combine sources: shared identifiers and terms let separate datasets become one graph that can be queried as a whole. Suggest new links: a drug inhibits a protein, the protein is involved in a disease, so the drug may be worth testing. This is a hypothesis, not a fact, unlike Ada born_in UK, which follows from a rule. Ground AI answers: the language model looks facts up in the graph instead of relying on memory, and can name the source; it can still make mistakes, e.g. write a wrong query. When not: one simple table, no shared terms needed, or nobody to maintain the graph. -->
+
+---
+
+# About knowledge graphs
+
+- Two ways to build a knowledge graph: RDF and property graph
+
+<div data-marpit-fragment>
+
+![center](assets/rdf-vs-property-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; RDF: sharing and reasoning across sources; property graph: querying and analysis
+
+</div>
+
+<!-- Same facts in both: Ada was born in 1815 in London. RDF: everything is a triple, also the birth year, and names are URIs, so other sources can link to them. Property graph: nodes and edges carry their own key-value pairs; here the edge says where the fact comes from. That is easy in a property graph and takes extra triples in basic RDF. Comparison: typical use, not strict limits. A property graph can store URIs as IDs, and Neo4j can be extended to work with RDF. Rules: in RDF a reasoner can apply the ontology; in Neo4j we write the steps into the Cypher query, so Ada born_in UK does not appear by itself. In this course: property graph with Neo4j and Cypher. -->
 
 ---
 
