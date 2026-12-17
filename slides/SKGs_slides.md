@@ -92,7 +92,7 @@ CSV, JSON, identifiers, metadata, relationships between data entities -->
 2. About knowledge graphs
 <!-- From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs) -->
 3. Working with SKGs
-<!-- Data formats, loading SKGs, displaying SKGs, cypher language, querying SKGs -->
+<!-- Data formats, loading SKGs, displaying SKGs, exploring SKGs, cypher language, querying SKGs, using the semantic layer in queries, quality and provenance, hands-on -->
 4. Building SKGs
 <!-- Data source, data schema, ontology -->
 5. Enhancing AI systems with SKGs  
@@ -619,6 +619,12 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 # Working with SKGs
 
+- Exploring an SKG: types, relationships, properties
+
+---
+
+# Working with SKGs
+
 - The Cypher query language
 
 ---
@@ -626,6 +632,24 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 # Working with SKGs
 
 - Querying SKGs
+
+---
+
+# Working with SKGs
+
+- Using the semantic layer in queries
+
+---
+
+# Working with SKGs
+
+- Checking an SKG: quality and provenance
+
+---
+
+# Working with SKGs
+
+- Hands-on
 
 ---
 <!-- _class: cols reverse -->
