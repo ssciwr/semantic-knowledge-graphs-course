@@ -15,6 +15,7 @@ There are two ways to use it:
 | Works offline | mostly (see notes below) | no |
 
 The sample notebook [`notebooks/visualize_skg.ipynb`](../notebooks/visualize_skg.ipynb) shows both options.
+It loads its example graph from `nodes.csv` and `edges.csv` in [`notebooks/data/`](../notebooks/data/), so keep that folder next to the notebook.
 
 ## Prerequisites
 

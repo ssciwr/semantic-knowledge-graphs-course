@@ -1,0 +1,12 @@
+start,end,type,source
+TP53,p53,encodes,HGNC:11998
+MDM2,Mdm2,encodes,HGNC:6973
+BRCA1,BRCA1_protein,encodes,HGNC:1100
+TP53,MDM2,regulates,KEGG:hsa04115
+MDM2,TP53,regulates,UniProt:Q00987
+TP53,li_fraumeni,associated_with,OMIM:151623
+BRCA1,breast_cancer,associated_with,OMIM:114480
+TP53,breast_cancer,associated_with,
+breast_cancer,thoracic_cancer,is_a,MONDO
+thoracic_cancer,cancer,is_a,MONDO
+li_fraumeni,hereditary_neoplastic_syndrome,is_a,MONDO

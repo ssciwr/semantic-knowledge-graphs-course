@@ -1,0 +1,12 @@
+id,type,name,xref
+TP53,Gene,TP53,HGNC:11998
+MDM2,Gene,MDM2,HGNC:6973
+BRCA1,Gene,BRCA1,HGNC:1100
+p53,Protein,Cellular tumor antigen p53,UniProt:P04637
+Mdm2,Protein,E3 ubiquitin-protein ligase Mdm2,
+BRCA1_protein,Protein,Breast cancer type 1 susceptibility protein,UniProt:P38398
+breast_cancer,Disease,Breast cancer,MONDO:0007254
+li_fraumeni,Disease,Li-Fraumeni syndrome,MONDO:0018875
+thoracic_cancer,Disease,Thoracic cancer,MONDO:0003274
+cancer,Disease,Cancer,MONDO:0004992
+hereditary_neoplastic_syndrome,Disease,Hereditary neoplastic syndrome,MONDO:0015356
