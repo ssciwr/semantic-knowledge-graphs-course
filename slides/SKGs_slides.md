@@ -92,7 +92,7 @@ CSV, JSON, identifiers, metadata, relationships between data entities -->
 2. About knowledge graphs
 <!-- From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs) -->
 3. Working with SKGs
-<!-- Data formats, loading SKGs, displaying SKGs, querying SKGs, cypher language -->
+<!-- Data formats, loading SKGs, displaying SKGs, cypher language, querying SKGs -->
 4. Building SKGs
 <!-- Data source, data schema, ontology -->
 5. Enhancing AI systems with SKGs  
@@ -596,6 +596,36 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 - build the semantic knowlege graph: **BioCypher**
 
 ![height:300px](assets/modularity-biocypher.png)
+
+---
+
+# Working with SKGs
+
+- Data formats
+
+---
+
+# Working with SKGs
+
+- Loading SKGs
+
+---
+
+# Working with SKGs
+
+- Displaying SKGs
+
+---
+
+# Working with SKGs
+
+- The Cypher query language
+
+---
+
+# Working with SKGs
+
+- Querying SKGs
 
 ---
 <!-- _class: cols reverse -->
