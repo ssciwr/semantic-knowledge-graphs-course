@@ -1637,15 +1637,27 @@ A graph can also be useful without AI: the questions are the same. -->
 
 <!-- header: '' -->
 
-# Summary
+# Summary: what you can do now
 
-* Linked data and semantic knowledge graphs are valuable but challenging to create
-* A knowledge graph is a "living" object and subject to iterative optimization
-* An automatized process is possible via BioCypher
-* An MCP can provide the needed expert tools to researchers
-* An agentic workspace can go even further and support researchers without the need to install anything
-* Such workspace provides a reproducible framework for sustainable research
-* Security and session handling is complex but feasible
+<div data-marpit-fragment>
+
+![center](assets/summary-goals.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Which goals can you check off, and where do you still have questions?
+
+</div>
+
+<!-- These are the learning goals from the course page. Go through them and let the participants name an example for each before you do.
+1. Understand concepts of knowledge graphs, SKGs, linked data, ontologies, and their relations. Sections 1 and 2: relational and linked data, then from a plain graph to a knowledge graph, the semantic layer and the ontology.
+2. Identify and model entities and relationships, as well as semantic concepts. Section 2: typed things, named relationships. Section 3: the example graph with genes, proteins and diseases, and "does it fit the questions?".
+3. Use ontologies and controlled vocabularies to provide shared, machine-interpretable meaning to data. Section 2: Gene Ontology and schema.org. Section 3: is_a finds BRCA1 and TP53 as cancer genes, although nobody entered it; shared identifiers connect sources.
+4. Transform relational data into a knowledge graph, and develop or use data adapters to extract, transform, and map relational data according to an ontology. Section 4: the foreign key becomes an edge, networkx by hand, two BioCypher adapters in the hands-on, missing provenance found with strict mode. AI agents can help to write the adapter.
+5. Assess the benefits and limitations for integrating and reusing research data and different use cases. Section 5: without and with an SKG, what studies show, "Can I trust the answer?". Section 6: examples from different fields, and "Do you need an SKG?".
+To be honest about the limits: we ran adapters and looked inside them, but did not write one from scratch. -->
 
 ---
 
