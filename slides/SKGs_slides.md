@@ -658,11 +658,51 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 ---
 
-# Data formats for SKGs
+# Data formats for SKGs: one fact, three formats
+
+<div data-marpit-fragment>
+
+![center](assets/skg-data-formats.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; CSV: easy to create and load, but the meaning is defined elsewhere
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Turtle, JSON-LD (RDF): terms are URIs that link to their meaning
+
+</div>
+
+<!-- All three say: Ada, a person, was born in London, a city. Coloured: the terms that carry meaning. In the CSV they are only text, and a schema or ontology has to define them; in Turtle and JSON-LD they are URIs from schema.org. "..." = shortened: the prefixes in Turtle and the context in JSON-LD map the short names to full URIs. Turtle and JSON-LD are two ways to write the same RDF triples, so they can be converted into each other. From CSV to RDF we need a mapping: which column or value is which term? In BioCypher, the schema does this (section 4). When to use: CSV to load into networkx or Neo4j (hands-on), Turtle for ontologies and sharing, JSON-LD for web pages and metadata, e.g. Croissant. -->
 
 ---
 
-# Loading SKGs
+# Loading SKGs: nodes first, then edges
+
+<div data-marpit-fragment>
+
+![center](assets/skg-loading.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; CSV: you decide what becomes a node, an edge or a property
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; RDF: the file already defines the triples, so loading is one line
+
+</div>
+
+<!-- networkx and Neo4j load the two CSV files from the previous slide, rdflib loads the Turtle or JSON-LD file. Why nodes first: edges refer to node IDs. If a node is missing, Neo4j silently skips the edge (MATCH finds nothing), networkx silently creates an empty node. Neo4j code is shortened: it needs one statement per node type and relationship type, the notebook loops over the types. CREATE makes duplicates if you load twice, MERGE avoids that; the notebook empties the database first. When to use: networkx for small graphs and algorithms, Neo4j for large graphs and Cypher, rdflib for RDF and SPARQL (not part of the hands-on). Loading does not check if the data is right, see the slide on quality and provenance. -->
 
 ---
 
