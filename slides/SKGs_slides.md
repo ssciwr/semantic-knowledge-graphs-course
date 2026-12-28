@@ -843,6 +843,35 @@ In networkx, the notebook counts the types with Counter. -->
 
 ---
 
+# Combining SKGs: shared identifiers connect sources
+
+<div data-marpit-fragment>
+
+![center](assets/skg-combining.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Names differ between sources, a standard identifier stays the same
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; New question possible: which protein is linked to Li-Fraumeni syndrome?
+
+</div>
+
+<!-- Source A knows the disease but no protein, source B knows the protein but no disease. Only the merged graph answers the question: p53.
+Without the identifier, "TP53" and "p53 gene" stay two separate nodes, and the path from protein to disease does not exist. Matching by name is risky: names have synonyms, and gene and protein often share a name.
+In Neo4j: MERGE (g:Gene {xref: row.xref}) reuses an existing node instead of creating a second one. In networkx: nx.compose(A, B) merges nodes with the same ID, so use the identifier as node ID.
+To decide when merging: which name to keep, and what to do if the sources contradict each other. Keep the source on every edge, so it stays visible who said what.
+If the sources use different identifier systems (e.g. HGNC and Ensembl), a mapping between them is needed.
+In the hands-on, one node has no identifier: it could not be connected to another source. -->
+
+---
+
 # Hands-on: working with an SKG
 
 - Open `notebooks/visualize_skg.ipynb`: 3 genes, 3 proteins, 5 diseases
@@ -864,6 +893,32 @@ To discuss afterwards: which fields were empty, and how did you notice? This lea
 ---
 
 # Checking an SKG: quality and provenance
+
+<div data-marpit-fragment>
+
+![center](assets/skg-checking.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Provenance: every statement says where it comes from, so others can check it
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; No source does not mean wrong, it means nobody can check it
+
+</div>
+
+<!-- Start with the discussion: which two fields were empty, and how did you find them? The checks get harder from left to right.
+Complete: the two empty fields from the hands-on.
+Consistent: made-up example, our graph has no such error.
+Correct: Q00938 is a real UniProt entry, but a protein of the foot-and-mouth disease virus. Two wrong digits, and Mdm2 is linked to the wrong protein; no check for empty fields notices that. Correct is Q00987.
+The source has to support the statement itself, not just mention both nodes. If there is none, an empty field is more honest than a weak citation.
+Useful provenance: database and entry, version or date, and how the statement was made (experiment, curated, predicted, AI-generated).
+Rules can be written down formally: SHACL for RDF, constraints in Neo4j for some of them. -->
 
 ---
 
@@ -914,6 +969,35 @@ To discuss afterwards: which fields were empty, and how did you notice? This lea
 
 ![height:320px](assets/schema-yaml.png)
 ![height:220px](assets/adapter-code.png)
+
+---
+
+# Quality and provenance when building an SKG
+
+<div data-marpit-fragment>
+
+![center](assets/provenance-chain.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Provenance has to be passed on at every step, the adapter does not do it by itself
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Strict mode checks that a source is given, not that it is right
+
+</div>
+
+<!-- How do we avoid the gaps from the hands-on in the first place?
+Croissant describes the dataset: creator, license, version, checksums of the files. Since version 1.1 it recommends PROV-O, the W3C standard for provenance, down to single values. The table shows the idea, not the Croissant syntax.
+Adapter: whoever writes it has to pass source, licence and version along with every node and edge. This also holds if an AI agent writes the adapter.
+BioCypher: strict_mode is off by default. If it is on, a node or edge without source, licence or version raises an error. It only checks that the property exists: an empty value (None) passes, so the adapter should check for that.
+BioCypher also reports types that are not in the schema, and duplicates.
+None of the three checks if a statement is true. -->
 
 ---
 # Usability and agentic integration: The BioCypher MCP
