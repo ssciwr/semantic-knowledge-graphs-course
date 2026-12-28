@@ -1135,6 +1135,8 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 
 ---
 
+
+
 <!-- _class: toc -->
 <!-- header: '6 · Examples of SKGs in AI applications' -->
 <!-- _header: '' -->
