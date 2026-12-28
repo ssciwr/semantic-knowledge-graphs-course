@@ -851,14 +851,15 @@ In networkx, the notebook counts the types with Counter. -->
 
 &rArr; Run the cells in order, and try to predict each result first
 
-&rArr; Two entries are missing in the data: can you find them?
+&rArr; Two fields were left empty on purpose: can you find them?
 
 <!-- Exercise part A: add CDKN1A and p21, show only the "encodes" edges, find the genes for hereditary neoplastic syndrome, look up a missing identifier.
 Exercise part B: diseases linked to a gene that MDM2 regulates, then only those that are a cancer.
 Warning for part B: the load cell deletes everything in the connected database, so use an empty one.
 Common problems: a frozen widget (run its cell again); KeyError 'NEO4J_URI' (credentials not set); "Unable to retrieve routing information" (wrong address or paused instance).
 In the notebook, "source" means the evidence for an edge, not its start node as on the slides.
-To discuss afterwards: which entries were missing, and how did you notice? This leads to the next slide. -->
+The empty fields: the xref of the protein Mdm2 (UniProt:Q00987) and the source of "TP53 associated_with breast_cancer".
+To discuss afterwards: which fields were empty, and how did you notice? This leads to the next slide. -->
 
 ---
 
