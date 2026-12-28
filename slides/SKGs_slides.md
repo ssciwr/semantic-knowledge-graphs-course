@@ -93,26 +93,17 @@ framework also allows higher-level information fusion. -->
 
 ---
 
-# Overview
+# Learning goals
 
-<div class="small">
+After the course, you will be able to
 
-1. About data and data formats
-<!--Unstructured data, structured data, relational data, graph data, metadata, linked data
-CSV, JSON, identifiers, metadata, relationships between data entities -->
-2. About knowledge graphs
-<!-- From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs) -->
-3. Working with SKGs
-<!-- Data formats, loading SKGs, displaying SKGs, exploring SKGs, cypher language, querying SKGs, using the semantic layer in queries, quality and provenance, hands-on -->
-4. Building SKGs
-<!-- Data source, data schema, ontology -->
-5. Enhancing AI systems with SKGs  
-<!-- An identifier without an SKG, how to integrate SKGs, an identifier with an SKG, evaluating the result: When and when not to use an SKG? -->
-6. Examples of SKGs in AI applications
-<!-- something -->
-7. Summary
+- **Understand** concepts of knowledge graphs, semantic knowledge graphs (SKGs), linked data, ontologies, and their relations
+- **Identify and model** entities and relationships, as well as semantic concepts
+- **Use** ontologies and controlled vocabularies to provide shared, machine-interpretable meaning to data
+- **Transform** relational data into a knowledge graph, and develop or use data adapters to map the data according to an ontology
+- **Assess** the benefits and limitations of SKGs for integrating and reusing research data and different use cases
 
-</div>
+<!-- We come back to these goals on the summary slide. Question to the audience: which goal matters most to you, and do you have your own data in mind? -->
 
 ---
 
@@ -133,6 +124,13 @@ CSV, JSON, identifiers, metadata, relationships between data entities -->
 7. Summary
 
 </div>
+
+<!-- 1. Unstructured data, structured data, relational data, graph data, metadata, linked data; CSV, JSON, identifiers, metadata, relationships between data entities
+2. From a graph to a knowledge graph, semantic layer, ontologies, semantic knowledge graphs (SKGs)
+3. Data formats, loading SKGs, displaying SKGs, exploring SKGs, cypher language, querying SKGs, using the semantic layer in queries, quality and provenance, hands-on
+4. Data source, data schema, ontology
+5. An identifier without an SKG, how to integrate SKGs, an identifier with an SKG, evaluating the result: When and when not to use an SKG?
+6. Examples from different fields -->
 
 ---
 
@@ -540,11 +538,11 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 <div data-marpit-fragment>
 
-&rArr; Answers include facts that follow from the data, not only those stored in it
+&rArr; Answers can include facts that follow from the data, if the rule is applied
 
 </div>
 
-<!-- Knowledge graph: the facts, as in nodes.csv and edges.csv. Semantic layer: what the types and relationships mean, written down in an ontology. Together: every node is linked to its class, and the rule is applied to the facts. The dashed edge is new: Ada born_in UK is not in the data, it follows from it. This is the conclusion we drew ourselves on the slide "Combining statements to draw conclusions"; now the machine can draw it. In practice the nodes also carry shared identifiers such as wd:Q84, so that the graph can be connected to other sources. -->
+<!-- Knowledge graph: the facts, as in nodes.csv and edges.csv. Semantic layer: what the types and relationships mean, written down in an ontology. Together: every node is linked to its class, and the rule is applied to the facts. The dashed edge is new: Ada born_in UK is not in the data, it follows from it. This is the conclusion we drew ourselves on the slide "Combining statements to draw conclusions"; now the machine can draw it, if the rule is applied: by a reasoner (RDF), or written into the query (Neo4j, section 3). In practice the nodes also carry shared identifiers such as wd:Q84, so that the graph can be connected to other sources. -->
 
 ---
 
@@ -1661,21 +1659,3 @@ To be honest about the limits: we ran adapters and looked inside them, but did n
 
 ---
 
-# Thank you for your attention!
-
-<div class="two">
-<div>
-
-We gratefully acknowledge financial support through the DFG, project number 528753569.
-
-![height:100px](assets/dfg_logo_schriftzug_blau_foerderung_de.png)
-</div>
-<div>
-
-Website: [ssc.uni-heidelberg.de]()
-
-Email: ssc@uni-heidelberg.de 
-
-![height:300px](assets/SSC-group.jpg)
-</div>
-</div>
