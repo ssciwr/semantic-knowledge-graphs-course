@@ -50,10 +50,11 @@
   "name": "Reactome synthetic dataset",
   "description": "Dataset containing 1 files (text/tab-separated-values) with automatically inferred types and structure",
   "conformsTo": "http://mlcommons.org/croissant/1.1",
-  "citeAs": "Edwin Carreño",
+  "citeAs": "https://doi.org/10.5281/zenodo.20742394",
   "creator": {
     "@type": "sc:Person",
-    "name": "Edwin Carreño"
+    "name": "Edwin Carreno",
+    "url": "https://orcid.org/0009-0005-3359-2211"
   },
   "datePublished": "2026-07-20",
   "keywords": [
@@ -64,7 +65,7 @@
     "TSV"
   ],
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.0.0",
+  "version": "0.0.2",
   "distribution": [
     {
       "@type": "cr:FileObject",

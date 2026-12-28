@@ -1149,7 +1149,7 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 Look: which columns become nodes, edges, properties? The adapter label has to match the input_label in the schema.
 Run: BioCypher warns about duplicate proteins, this is expected: they are in both sources and are merged by ID.
 Explore: which pathways contain a protein that TP53 activates? TP53 activates MAPK1 (from the interactions), MAPK1 is in two pathways (from the pathway table).
-Exercise: strict mode stops with: Property `source` missing from node P08228. Source, license and version are in the Croissant files next to the data. The pathway dataset has no link, so use its name as source.
+Exercise: strict mode stops with: Property `source` missing from node P08228. Source, license and version are in the Croissant files next to the data. Use the DOI in citeAs as source; both datasets have one.
 Solution: yield (*rest, {**properties, "source": source, "licence": licence, "version": version}), then wrap the nodes and edges of both adapters.
 To discuss: the proteins are in both sources, but BioCypher keeps only the first version of a node, so TP53 names only the interaction dataset as source. The edges are more reliable: each one comes from one dataset. -->
 
