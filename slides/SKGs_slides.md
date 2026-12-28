@@ -1660,5 +1660,4 @@ A graph can also be useful without AI: the questions are the same. -->
 5. Assess the benefits and limitations for integrating and reusing research data and different use cases. Section 5: without and with an SKG, what studies show, "Can I trust the answer?". Section 6: examples from different fields, and "Do you need an SKG?".
 To be honest about the limits: we ran adapters and looked inside them, but did not write one from scratch. -->
 
----
 
