@@ -1155,6 +1155,219 @@ Solution: yield (*rest, {**properties, "source": source, "licence": licence, "ve
 To discuss: the proteins are in both sources, but BioCypher keeps only the first version of a node, so TP53 names only the interaction dataset as source. The edges are more reliable: each one comes from one dataset. -->
 
 ---
+<!-- _class: toc -->
+<!-- header: '5 · Enhancing AI systems with SKGs' -->
+<!-- _header: '' -->
+
+# Overview
+
+<div class="small">
+
+1. About data and data formats
+2. About knowledge graphs
+3. Working with SKGs
+4. Building SKGs
+5. **Enhancing AI systems with SKGs**
+6. Examples of SKGs in AI applications
+7. Summary
+
+</div>
+
+---
+
+# What a language model lacks
+
+<div data-marpit-fragment>
+
+![center](assets/ai-llm-gaps.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; A language model continues text; it does not look up facts
+
+</div>
+
+<!-- Your data: the model knows what was in its training texts, not our measurements or internal tables.
+Sources: ask for a reference and you may get one that does not exist.
+Certainty: identifiers are a good test. They look alike, and one wrong digit is a different disease. Question to the audience: how would you notice a wrong identifier?
+Some chat systems can search the web; this adds sources, but the answer still has to be checked. -->
+
+---
+
+# Three ways to give a model knowledge
+
+<div data-marpit-fragment>
+
+![center](assets/ai-three-ways.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Text search finds passages, an SKG follows connections
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; They can be combined: text for the context, the graph for the facts
+
+</div>
+
+<!-- RAG = retrieval-augmented generation: first search, then let the model answer with what was found. Text search usually compares meaning with embeddings.
+The weak point of text search: if the first fact is in one document and the second in another, the connection between them is in neither.
+Using a graph for the search is often called GraphRAG or KG-RAG. -->
+
+---
+
+# How a model uses an SKG
+
+<div data-marpit-fragment>
+
+![center](assets/skg-pipeline.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The schema and ontology tell the model what it can ask
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The query can be read and checked, before and after the answer
+
+</div>
+
+<!-- Everything from sections 3 and 4 comes together: the schema from the BioCypher configuration, Cypher from the hands-on, provenance on the statements.
+The check against the ontology: "a drug encodes a disease" does not fit the schema, so the query is wrong before it runs. The model gets the error message and tries again.
+What can still go wrong: a valid query that does not match the question, or a wrong summary of correct rows. So always show the query and the rows. -->
+
+---
+
+# Demo: an identifier without and with an SKG
+
+<div data-marpit-fragment>
+
+![center](assets/ai-demo-identifier.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Same question: the SKG looks the identifier up, the model has to remember it
+
+</div>
+
+<!-- The graph is the one from the first hands-on (visualize_skg.ipynb).
+Live, step 1: open a chat with web search switched off, and ask the question on the left. Go through the three checks with the audience; look up the identifier at https://monarchinitiative.org if needed.
+Step 2: open a new chat. Paste the query result (the row on the right) together with the question, and add "Answer only from this result".
+The model may well be right without the graph, this is a well-known disease. Then ask: how do you know that it is right? Ask again in a new chat, or change a digit in the identifier.
+Take screenshots beforehand as a backup. -->
+
+---
+
+# Demo: a question about our own graph
+
+<div data-marpit-fragment>
+
+![center](assets/ai-demo-own-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; No training text contains our data, but the graph does
+
+</div>
+
+<!-- The graph is the one from the BioCypher hands-on; the data is synthetic. The participants already found the answer there.
+Live, step 1: ask the question in a new chat without web search. Expect real biology, for example well-known target genes of TP53. This is not wrong, but it does not describe our data.
+Step 2: new chat, paste the two rows, ask again.
+Be open about it: our tables are so small that they could be pasted as a whole. This no longer works with millions of statements.
+The Cypher query is for the same graph in Neo4j; in the notebook we used networkx. -->
+
+---
+
+# Demo: a question the graph cannot answer
+
+<div data-marpit-fragment>
+
+![center](assets/ai-demo-gap.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; "Not in the graph" is a good answer: it shows which data is missing
+
+</div>
+
+<!-- Live: ask first without the graph, then in a new chat with "The query returned no rows. The graph contains proteins and pathways, no drugs. Answer only from this result."
+Watch whether the model accepts the gap or fills it from memory.
+A trap: the graph does contain "SOD1 inhibits TP53". SOD1 is a protein, not a drug. The types in the schema keep this apart.
+Not in the graph does not mean that it does not exist: the graph only knows what we put in. -->
+
+---
+
+<!-- _footer: 'Ulusoy, 01/2027 · arXiv:2311.07509, arXiv:2405.11706, doi:10.1093/bioinformatics/btae560' -->
+
+# Does it help? What studies show
+
+<div data-marpit-fragment>
+
+![center](assets/ai-benchmarks.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; More correct answers, and the ontology adds more on top
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The gain is largest where the model alone is weak
+
+</div>
+
+<!-- Left: 43 questions on an insurance database. The same data, once as SQL, once as a knowledge graph. With the ontology check, another 8 percent are answered with "I do not know" instead of a wrong answer. Two of the authors' papers: arXiv 2311.07509 and 2405.11706. The authors work for a company that sells knowledge graph software.
+Right: Soman et al. 2024, doi 10.1093/bioinformatics/btae560. The original values are 0.31 to 0.53, 0.63 to 0.79, 0.68 to 0.74.
+These models are from 2023, so newer models will give other numbers. The two studies cannot be compared with each other. -->
+
+---
+
+<!-- _footer: 'Ulusoy, 01/2027 · arXiv:2502.11371, arXiv:2506.05690' -->
+
+# When to use an SKG, and when not
+
+<div data-marpit-fragment>
+
+![center](assets/skg-when.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; For simple questions, plain text search is often as good or better
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Test it: write down your questions and the correct answers first
+
+</div>
+
+<!-- Two studies compare text search with graph-based search: arXiv 2502.11371 finds that text search is better for detailed questions with one step, and graphs for questions with several steps. arXiv 2506.05690 reports that graph-based search often does worse than text search on real tasks.
+Both study graphs that a language model extracted from text, not curated SKGs like ours.
+Testing: 20 to 30 questions with known answers, asked without and with the graph, also some that the graph cannot answer. This connects to the slide "Checking an SKG: does it fit the questions?". -->
+
+---
 
 
 
@@ -1178,6 +1391,25 @@ To discuss: the proteins are in both sources, but BioCypher keeps only the first
 
 ---
 
+# What does the AI do with the graph?
+
+<div data-marpit-fragment>
+
+![center](assets/ai-roles.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The roles can be combined: one AI builds, another one asks
+
+</div>
+
+<!-- The examples in this section follow these roles. AI builds: social media, digital humanities, astronomy. AI queries: chemistry, materials science, biomedicine.
+The graph checks: this is the ontology check from section 5, and the strict mode of BioCypher from section 4. -->
+
+---
+
 <!-- _class: cols -->
 
 # Agentic workspace example: Social media sentiment
@@ -1197,64 +1429,175 @@ Created by Yasamin Fazeli
 
 ---
 
-<!-- _class: cols -->
+<!-- _footer: 'Ulusoy, 01/2027 · arXiv:2511.10354' -->
 
-# Agentic workspace example: Numismatics
+# Digital humanities: genuine or forged?
 
-![height:430px](assets/numismatics_graph_visualisation.svg)
+<div data-marpit-fragment>
 
-Numismatics semantic knowledge graph:
-* Different symbols are linked to an overarching concept
-* Identify and relate antique coins
-
----
-
-<!-- _class: cols -->
-
-# BioCypher use case: OmniPath
-
-![height:500px](assets/omnipath-graph.png)
-
-
-Omnipath knowledge graph:
-
-Omnipath is a database of molecular biology prior knowledge developed in Saez Lab and Korcsmaros Lab. It combines data from more than 100 resources.
-
-<div class="small">
-
-Omnipath adapter https://github.com/biocypher/omnipath-secondary-adapter
+![center](assets/example-humanities.svg)
 
 </div>
 
----
+<div data-marpit-fragment>
 
-<!-- _class: cols -->
-
-# BioCypher use case: IGVF
-
-![height:400px](assets/igvf-overview.png)
-
-Impact of Genomic Variation on Function (IGVF) adapter,  nearly 3 billion nodes and over 7.5 billion edges
-
-<div class="small">
-
-https://catalog.igvf.org/, https://github.com/IGVF-DACC/igvf-catalog
+&rArr; The graph keeps contradicting claims, each with its author and evidence
 
 </div>
 
----
+<div data-marpit-fragment>
 
-# BioCypher use case: IggyTop
-
-![height:400px](assets/iggyTop.webp)
-
-IggyTop: Adapter combining 9 resources for immune receptor–epitope interactions
-
-<div class="small">
-
-https://github.com/biocypher/iggytop
+&rArr; Titles and dates are extracted reliably, the claims themselves less so
 
 </div>
+
+<!-- Schimmenti et al. 2025, University of Bologna and KNAW Humanities Cluster, Amsterdam.
+The Donation of Constantine: a decree in which Emperor Constantine supposedly gave the Pope authority over Rome. In the 15th century, Lorenzo Valla showed that its Latin fits the 8th century, not the 4th. Wikidata only says "historical forgery"; the debate is lost.
+The graph uses an ontology for scholarly interpretations (SEBI), which reuses PROV-O, known from section 4. The drawing is simplified and does not use the original terms.
+The authors collected 581 articles and report the test on 45 of them. Results (F1 score, 1 is perfect): metadata such as title and date 0.97 to 0.99, people and other entities 0.71 to 0.80, claims 0.66 to 0.75. The best model depends on the task. The authors say that a human still has to check the result.
+To discuss: in which fields do sources contradict each other, and what would you keep in the graph? -->
+
+---
+
+<!-- _footer: 'Ulusoy, 01/2027 · arXiv:2406.01391' -->
+
+# Astronomy: concepts from 300,000 papers
+
+<div data-marpit-fragment>
+
+![center](assets/example-astronomy.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The graph shows how methods such as machine learning enter a field
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The model also invented some concepts, so the result was cleaned
+
+</div>
+
+<!-- Sun et al. 2024. The language model extracts concepts from each paper and similar concepts are merged. Two concepts are linked if the papers about them cite each other.
+Result: new methods are first adopted, and only later lead to new discoveries. For machine learning, the authors see few new concepts so far.
+This is a knowledge graph of concepts, without a formal ontology. Question to the audience: what would an ontology add here? -->
+
+---
+
+<!-- _footer: 'Ulusoy, 01/2027 · doi:10.1017/dce.2025.12' -->
+
+# Chemistry: asking The World Avatar
+
+<div data-marpit-fragment>
+
+![center](assets/example-chemistry.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The model translates the question, the knowledge graph gives the answer
+
+</div>
+
+<!-- Marie is the question-answering system of The World Avatar, University of Cambridge. Here it is used for metal-organic polyhedra: cage-like molecules, for example for separation, drug delivery and catalysis.
+The question is from the paper. Note the expert terms: the system first has to find out which entities in the graph are meant.
+It uses RDF and SPARQL, not Cypher: the same principle with the other data model.
+If a question is misunderstood or the data is missing, no data is found and the user is told so.
+Source: Data-Centric Engineering 6, e22 (2025). -->
+
+---
+
+<!-- _footer: 'Ulusoy, 01/2027 · arXiv:2309.11361' -->
+
+# Materials science: from question to query
+
+<div data-marpit-fragment>
+
+![center](assets/example-materials.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; A matching example query helps the model more than the ontology alone
+
+</div>
+
+<!-- Metal-organic frameworks (MOFs) are porous materials, for example for gas storage. The graph combines the Cambridge Structural Database with synthesis steps from publications.
+F1 score: 1 means that all queries are correct. Tested with ChatGPT in 2023: 0.411, 0.829 and 0.891.
+In practice: collect good queries together with their questions, they are valuable for the AI system. -->
+
+---
+
+<!-- _footer: 'Ulusoy, 01/2027 · doi:10.1093/bioinformatics/btae560, arXiv:2305.06488' -->
+
+# Biomedicine: KG-RAG and BioChatter
+
+<div data-marpit-fragment>
+
+![center](assets/example-biomedicine.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The schema you write for BioCypher also helps the AI to ask
+
+</div>
+
+<!-- KG-RAG: University of California San Francisco. The accuracy is on the slide "Does it help?".
+BioChatter: from the BioCypher community. The score compares two ways of using the same graph: giving the model the whole schema at once (0.444), or guiding it step by step to the relevant parts (0.818). So this is not a comparison without and with a graph.
+CROssBAR-LLM from section 2 is a further example. -->
+
+---
+
+# Large SKGs in different fields
+
+<div data-marpit-fragment>
+
+![center](assets/ai-large-skgs.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; OmniPath, IGVF and IggyTop have BioCypher adapters
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; KnowWhereGraph uses RDF and has a public query interface
+
+</div>
+
+<!-- OmniPath: molecular biology prior knowledge, developed in the Saez Lab and Korcsmaros Lab. Adapter: https://github.com/biocypher/omnipath-secondary-adapter
+IGVF: Impact of Genomic Variation on Function, nearly 3 billion nodes and over 7.5 billion edges. https://catalog.igvf.org/, https://github.com/IGVF-DACC/igvf-catalog
+IggyTop: immune receptor-epitope interactions. https://github.com/biocypher/iggytop
+KnowWhereGraph: about 30 datasets on environment, disasters and population, used for example in disaster relief. arXiv 2502.13874 -->
+
+---
+
+# Do you need an SKG?
+
+<div data-marpit-fragment>
+
+![center](assets/skg-decision.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Start small: one question, two sources, one shared identifier
+
+</div>
+
+<!-- Let the participants answer the four questions for their own project, in pairs, for about two minutes.
+A graph can also be useful without AI: the questions are the same. -->
 
 ---
 
