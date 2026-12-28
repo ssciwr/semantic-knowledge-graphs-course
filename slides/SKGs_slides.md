@@ -922,6 +922,35 @@ Rules can be written down formally: SHACL for RDF, constraints in Neo4j for some
 
 ---
 
+# Checking an SKG: does it fit the questions?
+
+<div data-marpit-fragment>
+
+![center](assets/skg-fit-for-questions.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Collect the questions first, then choose nodes, edges and ontology
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Leave out what no question needs: it still has to be maintained and checked
+
+</div>
+
+<!-- A graph can be complete, consistent and correct, and still not answer what we need. The questions a graph has to answer are often called competency questions. They define the scope and are also the test: write each one as a query and see if it can be answered.
+Nodes and edges: anything we want to search for, count or connect should be a node; a detail we only want to read can stay a property.
+Ontology: choose one that covers the domain at the level of detail of the questions, is maintained, and is used by others, so that sources can be combined. The second question needs no class hierarchy, only the types.
+The choice changes the answer: in MONDO, Li-Fraumeni syndrome is not a cancer, so it is missing in the first question.
+Third question: made-up example. "No" is not an error, it can also mean that the question is out of scope.
+New questions come up later, so this is repeated, not done once. -->
+
+---
+
 <!-- _class: toc -->
 <!-- header: '4 · Building SKGs' -->
 <!-- _header: '' -->
