@@ -1,0 +1,13 @@
+# BioCypher settings for the hands-on; paths are relative to the notebooks/ folder
+biocypher:
+  dbms: networkx # build the graph in memory, no database needed
+  offline: false
+  debug: false
+  log_to_disk: false
+  schema_config_path: biocypher_example/config/schema_config.yaml
+  cache_directory: .cache
+
+  # local copy of the Biolink ontology, so that no download is needed
+  head_ontology:
+    url: biocypher_example/config/biolink-model-v3.2.1.ttl
+    root_node: entity

@@ -17,6 +17,9 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 *.egg-info/
+biocypher-log/
+biocypher-out/
+.cache/
 
 # Editors / OS
 .vscode/
