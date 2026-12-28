@@ -20,6 +20,7 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt && \
 COPY --chown=${NB_UID}:${NB_GID} notebooks /opt/course/notebooks
 COPY --chown=${NB_UID}:${NB_GID} instructions /opt/course/instructions
 COPY --chown=${NB_UID}:${NB_GID} README.md /opt/course/README.md
+COPY --chown=${NB_UID}:${NB_GID} requirements-yfiles.txt /opt/course/requirements-yfiles.txt
 
 USER root
 RUN printf '%s\n' \
@@ -30,6 +31,19 @@ RUN printf '%s\n' \
       'fi' \
       > /usr/local/bin/before-notebook.d/10-copy-course.sh && \
     chmod +x /usr/local/bin/before-notebook.d/10-copy-course.sh
+
+# yFiles must not be part of the image, because its license does not allow
+# redistribution. It is installed from PyPI when the container starts (about
+# 16 MB). Without internet access, Jupyter still starts, but without yFiles.
+# Set SKIP_YFILES=1 to skip this step, e.g. in CI.
+RUN printf '%s\n' \
+      '#!/bin/bash' \
+      'if [ -z "${SKIP_YFILES:-}" ]; then' \
+      '    timeout 120 pip install --no-cache-dir --timeout 10 --retries 2 -r /opt/course/requirements-yfiles.txt ||' \
+      '        echo "WARNING: yFiles could not be installed, the graphs will not be displayed." >&2' \
+      'fi' \
+      > /usr/local/bin/before-notebook.d/20-install-yfiles.sh && \
+    chmod +x /usr/local/bin/before-notebook.d/20-install-yfiles.sh
 USER ${NB_UID}
 
 WORKDIR /home/${NB_USER}

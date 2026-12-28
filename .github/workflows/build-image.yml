@@ -15,6 +15,7 @@ on:
       - "Dockerfile"
       - ".dockerignore"
       - "requirements.txt"
+      - "requirements-yfiles.txt"
       - "notebooks/**"
       - "instructions/**"
       - "README.md"
@@ -54,14 +55,20 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Test that JupyterHub can start the image
-        run: docker run --rm "$TEST_IMAGE" jupyterhub-singleuser --version
+        run: docker run --rm -e SKIP_YFILES=1 "$TEST_IMAGE" jupyterhub-singleuser --version
+
+      # yFiles must not be redistributed, so it must not be in the published image
+      - name: Test that yFiles is not in the image
+        run: |
+          docker run --rm -e SKIP_YFILES=1 "$TEST_IMAGE" bash -c '
+            if pip list | grep -i yfiles; then exit 1; fi'
 
       # Uses the copy in the home directory, so this also tests the start script.
       # visualize_skg.ipynb is not run, because it needs AuraDB credentials.
       # Cells with the yFiles GraphWidget are left out: its license does not allow automated use.
       - name: Test the BioCypher notebook
         run: |
-          docker run --rm "$TEST_IMAGE" bash -c '
+          docker run --rm -e SKIP_YFILES=1 "$TEST_IMAGE" bash -c '
             cd ~/skg-course/notebooks &&
             jupyter nbconvert --to notebook --execute --output-dir /tmp \
               --RegexRemovePreprocessor.enabled=True \

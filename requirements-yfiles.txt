@@ -1,0 +1,4 @@
+# Installed when the container starts, not included in the Docker image:
+# the license of yFiles Graphs for Jupyter does not allow redistributing it.
+yfiles-jupyter-graphs==2.0.0
+yfiles-jupyter-graphs-for-neo4j==2.0.0
