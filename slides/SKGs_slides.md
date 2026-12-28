@@ -21,6 +21,13 @@ style: |
     left: var(--side-margin);
     right: 140px;
   }
+  /* section name above the slide title, set with the header directive at the start of each section */
+  header {
+    top: 14px;
+    left: var(--side-margin);
+    right: 140px;
+    font-size: 0.6em;
+  }
   em { color: var(--title-color); }
   img[alt~='center'] {
     display: block;
@@ -105,9 +112,9 @@ CSV, JSON, identifiers, metadata, relationships between data entities -->
 
 ---
 
-# About data and data formats
+<!-- header: '1 · About data and data formats' -->
 
-- Unstructured data: Information not readily accessible
+# Unstructured data: information not readily accessible
 
 <div data-marpit-fragment>
 
@@ -131,9 +138,7 @@ TXT, DOCX, PDF, JPEG, PNG, TIFF, BMP, MP3, WAV, FLAC, MP4, AVI, MOV, MKV
 
 ---
 
-# About data and data formats
-
-- Semi-structured data: Data is organized by keys and tags without a fixed schema
+# Semi-structured data: keys and tags, no fixed schema
 
 <div data-marpit-fragment>
 
@@ -157,9 +162,7 @@ JSON, XML
 
 ---
 
-# About data and data formats
-
-- Structured data: Data is organized according to a defined *schema*
+# Structured data: organized according to a defined *schema*
 
 <div data-marpit-fragment>
 
@@ -185,9 +188,9 @@ CSV, TSV, XLSX, relational databases (SQL), HDF5, NetCDF
 
 ---
 
-# About data and data formats
+# Relational data: tables linked by keys
 
-- Relational data: Structured data in tables with relationships between the tables (linked keys)
+- Structured data in tables with relationships between the tables
 
 <div data-marpit-fragment>
 
@@ -210,9 +213,7 @@ PostgreSQL, MySQL and SQLite databases
 
 ---
 
-# About data and data formats
-
-- Graph data: Organized into nodes (entities) and edges (relationships)
+# Graph data: entities as nodes, relationships as edges
 
 <div data-marpit-fragment>
 
@@ -235,9 +236,9 @@ GraphML, Turtle (TTL), JSON-LD, RDF/XML (RDF, OWL)
 
 ---
 
-# About data and data formats
+# Metadata: data describing other data
 
-- Metadata: data describing other data (its content, structure, meaning, origin, context)
+- Describes content, structure, meaning, origin, context
 
 <div data-marpit-fragment>
 
@@ -260,9 +261,9 @@ Dublin Core, DataCite (XML, JSON), Croissant (JSON-LD), CITATION.cff (YAML), TEI
 
 ---
 
-# About data and data formats
+# Linked data: connected across datasets on the web
 
-- Linked data: Data with standardized identifiers (URIs) and vocabularies, linked across datasets on the web
+- Uses standardized identifiers (URIs) and vocabularies
 
 <div data-marpit-fragment>
 
@@ -304,9 +305,11 @@ TTL, RDF, JSON-LD
 
 ---
 
-# About knowledge graphs
+<!-- header: '2 · About knowledge graphs' -->
 
-- A plain graph: only nodes and edges, without names or types
+# A plain graph: only nodes and edges
+
+- No names or types
 
 <div data-marpit-fragment>
 
@@ -337,9 +340,9 @@ Graphs are natural ways to express that.
 
 ---
 
-# About knowledge graphs
+# A knowledge graph: typed things, named relationships
 
-- A knowledge graph: nodes are real things with a type, edges are named, directed relationships
+- Nodes are real things with a type, edges are named, directed relationships
 
 <div data-marpit-fragment>
 
@@ -356,9 +359,9 @@ Graphs are natural ways to express that.
 
 ---
 
-# About knowledge graphs
+# Combining statements to draw conclusions
 
-- Each edge is a statement about the world, and statements can be combined to draw conclusions
+- Each edge is a statement about the world, and statements can be combined
 
 <div data-marpit-fragment>
 
@@ -374,9 +377,9 @@ Graphs are natural ways to express that.
 
 ---
 
-# About knowledge graphs
+# The semantic layer: what the data means
 
-- The semantic layer: describes what the types and relationships in the data mean
+- Describes what the types and relationships in the data mean
 
 <div data-marpit-fragment>
 
@@ -394,9 +397,9 @@ Graphs are natural ways to express that.
 
 ---
 
-# About knowledge graphs
+# The ontology: a formal definition of a domain
 
-- The ontology: formal definition of the types, relationships and rules of a domain
+- Defines the types, relationships and rules
 
 <div data-marpit-fragment>
 
@@ -423,9 +426,7 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 ---
 
-# About knowledge graphs
-
-- Ontology example: the term *mitochondrion* in the Gene Ontology (GO)
+# Ontology example: *mitochondrion* in the Gene Ontology
 
 <div data-marpit-fragment>
 
@@ -445,9 +446,7 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 ---
 
-# About knowledge graphs
-
-- Ontology example: *cities* and *birthplaces* in schema.org
+# Ontology example: *cities* and *birthplaces* in schema.org
 
 <div data-marpit-fragment>
 
@@ -467,9 +466,9 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 ---
 
-# About knowledge graphs
+# Ontology in use: describing a dataset with Croissant
 
-- Ontology in use: Croissant describes what the columns of `persons.csv` mean
+- Croissant describes what the columns of `persons.csv` mean
 
 <div data-marpit-fragment>
 
@@ -489,9 +488,9 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 ---
 
-# About knowledge graphs
+# Semantic knowledge graph (SKG)
 
-- A semantic knowledge graph (SKG): a knowledge graph combined with a semantic layer
+- A knowledge graph combined with a semantic layer
 
 <div data-marpit-fragment>
 
@@ -509,9 +508,9 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 ---
 
-# About knowledge graphs
+# SKGs connect data from many sources
 
-- SKGs are useful when data is spread over many sources and the connections matter
+- Useful when data is spread over many sources and the connections matter
 
 <div data-marpit-fragment>
 
@@ -529,9 +528,9 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 ---
 
-# About knowledge graphs
+# RDF or property graph?
 
-- Two ways to build a knowledge graph: RDF and property graph
+- Two ways to build a knowledge graph
 
 <div data-marpit-fragment>
 
@@ -572,7 +571,7 @@ CROssBARv2, Şen et al. · doi: 10.64898/2026.04.12.718028 · https://github.com
 
 ![height:500px](assets/crossbar-llm.png)
 
-<!-- _footer: 'Ulusoy, 10/2026 · https://crossbarv2.hubiodatalab.com/llm ' -->
+<!-- _footer: 'Ulusoy, 01/2027 · https://crossbarv2.hubiodatalab.com/llm ' -->
 
 ---
 # When are semantic knowledge graphs useful?
@@ -599,60 +598,46 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 ---
 
-# Working with SKGs
+<!-- header: '3 · Working with SKGs' -->
 
-- Data formats
-
----
-
-# Working with SKGs
-
-- Loading SKGs
+# Data formats for SKGs
 
 ---
 
-# Working with SKGs
-
-- Displaying SKGs
+# Loading SKGs
 
 ---
 
-# Working with SKGs
-
-- Exploring an SKG: types, relationships, properties
+# Displaying SKGs
 
 ---
 
-# Working with SKGs
-
-- The Cypher query language
+# Exploring an SKG: types, relationships, properties
 
 ---
 
-# Working with SKGs
-
-- Querying SKGs
+# The Cypher query language
 
 ---
 
-# Working with SKGs
-
-- Using the semantic layer in queries
+# Querying SKGs
 
 ---
 
-# Working with SKGs
-
-- Checking an SKG: quality and provenance
+# Using the semantic layer in queries
 
 ---
 
-# Working with SKGs
+# Checking an SKG: quality and provenance
 
-- Hands-on
+---
+
+# Hands-on: working with an SKG
 
 ---
 <!-- _class: cols reverse -->
+
+<!-- header: '4 · Building SKGs' -->
 
 # Building the graph with BioCypher ...
 
@@ -726,7 +711,7 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 
 ---
 
-# Agentic workspace: Data flow
+# Agentic workspace: Data flow step by step
 
 * User provides API key
 * Key is sent to agent once and not retained in memory or logs
@@ -841,7 +826,9 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 
 <!-- _class: cols -->
 
-# Examples: Generated with the agentic workspace
+<!-- header: '6 · Examples of SKGs in AI applications' -->
+
+# Agentic workspace example: Social media sentiment
 
 ![height:530px](assets/social-media-sentiment-graph.png)
 
@@ -860,7 +847,7 @@ Created by Yasamin Fazeli
 
 <!-- _class: cols -->
 
-# Examples: Generated with the agentic workspace
+# Agentic workspace example: Numismatics
 
 ![height:430px](assets/numismatics_graph_visualisation.svg)
 
@@ -872,7 +859,7 @@ Numismatics semantic knowledge graph:
 
 <!-- _class: cols -->
 
-# Examples of BioCypher use cases
+# BioCypher use case: OmniPath
 
 ![height:500px](assets/omnipath-graph.png)
 
@@ -891,7 +878,7 @@ Omnipath adapter https://github.com/biocypher/omnipath-secondary-adapter
 
 <!-- _class: cols -->
 
-# Examples of BioCypher use cases
+# BioCypher use case: IGVF
 
 ![height:400px](assets/igvf-overview.png)
 
@@ -905,7 +892,7 @@ https://catalog.igvf.org/, https://github.com/IGVF-DACC/igvf-catalog
 
 ---
 
-# Examples of BioCypher use cases
+# BioCypher use case: IggyTop
 
 ![height:400px](assets/iggyTop.webp)
 
@@ -918,6 +905,8 @@ https://github.com/biocypher/iggytop
 </div>
 
 ---
+
+<!-- header: '' -->
 
 # Summary
 
