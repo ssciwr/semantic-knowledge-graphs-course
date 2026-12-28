@@ -1,0 +1,4 @@
+# For working on the course locally: the notebook packages, plus tools that are not needed in the Docker image
+-r requirements.txt
+jupyter==1.1.1
+pre-commit==4.7.0

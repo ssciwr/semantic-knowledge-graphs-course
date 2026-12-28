@@ -17,6 +17,12 @@ This is a half-day course.
 
 Participants should have basic Python experience, shell commands and git, as well as some basic familiarity with structured data and databases. Participants should be comfortable working with formats such as CSV or JSON and have a basic understanding of concepts such as identifiers, metadata, and relationships between data entities. No prior knowledge of RDF, ontologies, SPARQL, or knowledge graphs is required. Participants are required to bring their own laptops to work on during the course. Network access (e.g. through Eduroam) is necessary.
 
+## Hands-on environment
+
+The hands-on parts run in the browser on Jupyter4NFDI, so nothing has to be installed: <https://hub.nfdi-jupyter.de/workshops/skg-course>
+
+Log in with your institution. The notebooks are in the folder `skg-course/notebooks`.
+
 ## Summary
 
 Knowledge graphs, i.e., representations of knowledge in machine-readable graph form, provide a powerful way to represent and connect heterogeneous data. Using shared vocabularies, relationships between entities become standardized, explicit, and allow a more meaningful data integration and querying. Participants will learn the differences between conventional graphs, knowledge graphs, and semantic knowledge graphs. We will explore how ontologies and shared vocabularies provide a semantic layer for describing entities and their relationships. During the course, we will build semantic knowledge graphs from relational data using adapter code and the support of AI agents. The connection of conceptual foundations with practical implementation will illustrate how ontologies, adapters, and knowledge graphs can support interoperability, integration, and reuse of heterogeneous research data. Some use case examples in modern AI technology will be provided.

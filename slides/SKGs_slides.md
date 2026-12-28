@@ -875,7 +875,7 @@ In the hands-on, one node has no identifier: it could not be connected to anothe
 
 # Hands-on: working with an SKG
 
-- Open `notebooks/visualize_skg.ipynb`: 3 genes, 3 proteins, 5 diseases
+- [hub.nfdi-jupyter.de/workshops/skg-course](https://hub.nfdi-jupyter.de/workshops/skg-course): `visualize_skg.ipynb`
 
 ![center](assets/hands-on-steps.svg)
 
@@ -883,7 +883,8 @@ In the hands-on, one node has no identifier: it could not be connected to anothe
 
 &rArr; Two fields were left empty on purpose: can you find them?
 
-<!-- Exercise part A: add CDKN1A and p21, show only the "encodes" edges, find the genes for hereditary neoplastic syndrome, look up a missing identifier.
+<!-- The example graph has 3 genes, 3 proteins and 5 diseases.
+Exercise part A: add CDKN1A and p21, show only the "encodes" edges, find the genes for hereditary neoplastic syndrome, look up a missing identifier.
 Exercise part B: diseases linked to a gene that MDM2 regulates, then only those that are a cancer.
 Warning for part B: the load cell deletes everything in the connected database, so use an empty one.
 Common problems: a frozen widget (run its cell again); KeyError 'NEO4J_URI' (credentials not set); "Unable to retrieve routing information" (wrong address or paused instance).
@@ -1137,7 +1138,7 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 
 # Hands-on: running a BioCypher adapter
 
-- Open `notebooks/build_skg_biocypher.ipynb`: two sources, two adapters
+- [hub.nfdi-jupyter.de/workshops/skg-course](https://hub.nfdi-jupyter.de/workshops/skg-course): `build_skg_biocypher.ipynb`
 
 ![center](assets/hands-on-biocypher.svg)
 

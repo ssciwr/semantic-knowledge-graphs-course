@@ -1,8 +1,9 @@
-jupyter
-networkx
-yfiles-jupyter-graphs>=1.10.1
-yfiles-jupyter-graphs-for-neo4j
-neo4j
-python-dotenv
-biocypher>=0.17
-pre-commit
+# Packages for the course notebooks, installed in the Docker image.
+# Pinned, so that a rebuild of the image does not change the versions.
+biocypher==0.17.0
+neo4j==6.4.1
+networkx==3.7
+pandas==3.0.1
+python-dotenv==1.2.5
+yfiles-jupyter-graphs==2.0.0
+yfiles-jupyter-graphs-for-neo4j==2.0.0
