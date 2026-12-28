@@ -6,5 +6,4 @@ venv
 **/.ipynb_checkpoints
 node_modules
 slides
-assets
 .env
