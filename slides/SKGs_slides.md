@@ -970,6 +970,78 @@ New questions come up later, so this is repeated, not done once. -->
 </div>
 
 ---
+
+# From tables to a graph: deciding on the mapping
+
+<div data-marpit-fragment>
+
+![center](assets/tables-to-graph.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; The mapping is a decision, and it comes before any tool
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; `city_id` does not say what it means: place of birth or place of residence?
+
+</div>
+
+<!-- The same tables as on the slide about relational data. Let the audience do the mapping first: what becomes a node, an edge, a property?
+Rule of thumb: a table of things becomes a node type, each row a node, a foreign key an edge, the other columns properties. A table that only links two others (many-to-many) becomes edges, not nodes.
+The table links Ada to London, but only we know that this means "born in". Naming the edge adds meaning; mapping it to a shared term such as schema:birthPlace makes it understandable for others.
+Not everything has to go into the graph: only what the questions need. -->
+
+---
+
+# Building it by hand with networkx
+
+<div data-marpit-fragment>
+
+![center](assets/building-by-hand.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Good for small graphs, prototypes and learning
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Every new source means solving the same problems again
+
+</div>
+
+<!-- In section 3 we loaded lists of nodes and edges that already existed; this script creates them from the tables of the previous slide.
+Meaning: "person" and "born_in" are only text here, not linked to an ontology. Provenance: we could add source, license and version, but nothing reminds us. Duplicates: networkx merges nodes with the same ID, but does not notice the same person under two IDs. Also the other way round: if a person and a city both have the ID 1, they silently become one node, so use unique IDs such as person:1. Output: the graph only exists in Python; every export is extra work. -->
+
+---
+
+# Which tool for which job?
+
+<div data-marpit-fragment>
+
+![center](assets/building-tools.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Choose by number of sources, target format, and how often the graph is rebuilt
+
+</div>
+
+<!-- Only an overview, to see where BioCypher belongs.
+Own script: full control, everything by hand. Database import: LOAD CSV is a Cypher command, the Data Importer has a graphical interface; both only for Neo4j. Mapping rules: RML describes the mapping in a file instead of code, Morph-KGC is one of the tools that run it. Extraction with an LLM: for text, where no tables exist; the Neo4j LLM Graph Builder is an experimental Neo4j Labs project; the model can invent or miss facts. Framework: schema and ontology in configuration files, adapters can be reused, several output formats. OntoWeaver is built on top of BioCypher and describes the mapping of tables in a file instead of adapter code.
+The approaches can be combined, e.g. BioCypher can also write the graph to networkx. -->
+
+---
 <!-- _class: cols reverse -->
 
 # Building the graph with BioCypher ...
@@ -1057,132 +1129,9 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 
 # BioCypher Agentic workspace
 
-![height:550px](assets/agentic-workspace-screenshot.png)
+- Adapter creation without installation
 
----
-
-# BioCypher Agentic workspace: Adapter creation without installation
-
-<video src="assets/agentic-workspace-demo.mp4" controls width="900" autoplay muted loop poster="assets/biocypher-agentic-workspace-thumbnail.png" style="display:block;margin:auto"></video>
-
----
-
-# Agentic workspace: Data flow
-
-![height:530px](assets/workspace-data-flow-small.svg)
-
----
-
-# Agentic workspace: Data flow step by step
-
-* User provides API key
-* Key is sent to agent once and not retained in memory or logs
-* User sends chat message
-* Agent sends response and requests tool calls
-* Tool calls to BioCypher MCP, results truncated and sent back
-* Everything happens in session workspace; Anthropic can be switched out for locally running backend / another provider
----
-
-# Agentic workspace: Architecture
-
-![height:530px](assets/workspace-architecture.png)
-
----
-
-<!-- _class: cols wide-right -->
-# Agentic workspace: Backend and agent
-
-![height:330px](assets/workspace-architecture-workspace-core.png)
-
-<div class="small">
-
-* The session: private workspace
-* The agent loop: 
-  * Agent only suggests actions
-  * Server carries out each action and reports result to model
-* Two kinds of tools:
-  * BioCypher tools via MCP: "The expert"
-  * Workspace tools: reading and writing files, and running commands, in the user's own folder
-* The model has no memory so the conversation is truncated and retained
-  * Every step sends the whole conversation to the model
-  * Long tool outputs are shortened before the model sees them, long sessions cost more
-  * A failing step is removed from the conversation not to confuse the model
-* Step by step, can be stopped anytime: Session works on one request at a time
-
-</div>
-
----
-
-<!-- _class: cols wide-right -->
-
-# Agentic workspace: API
-
-![height:280px](assets/workspace-architecture-api.png)
-
-<div class="small">
-
- * start / end a session
- * hand over API key
- * send a message or stop
- * live, continuous connection 
- * browse/preview files, download everything as a zip
-* Two checks happen on every request:
-  * GitHub sign-in
-  * session token
-  * so no one else can open your workspace
-* Size limits on messages, keys, file previews
-* At most 3 sessions per person
-* No internal details (filesystem, tokens) leaked through error messages
-* Shared server with BioCypher components registry
-
-</div>
-
----
-
-<!-- _class: cols -->
-
-# Agentic workspace: Frontend
-
-![height:300px](assets/agentic-workspace-screenshot.png)
-
-<div class="small">
-
-* No installation necessary, all runs in the browser
-* Three panes, one workflow
-  * Chat: user describes what they want, and the agent answers and asks questions
-  * File tree: the folder the agent works in; it fills up as the agent writes code
-  * Preview: click a file to read what was generated
-* You see the agent's work as it happens and not only in the end
-* API key goes into its own masked field and is not saved in the browser
-* User controls the process: stop, retry, download
-* If connection drops, the page will reconnect and catch up
-
-</div>
-
----
-
-<!-- _class: cols wide-right -->
-
-# Agentic workspace: Security - is it safe to let an AI run code on a server? 
-
-![height:430px](assets/workspace-architecture-security.png)
-
-<div class="small">
-
-* Use a sandbox: assume any command could be harmful, and limit what it can reach.
-* The containment layers starting from the outside:
-  * The whole server runs separated from the host machine in a **container**
-  * The agent's commands run as a separate, **low-privilege account**, only in the workspace folder
-  * Commands get only a minimal set of settings
-  * Time limit per command (10 min), cap on output size
-  * Clean-up after session end: runaway processes are stopped, workspace deleted
-* Items to work on:
-  * Currently sessions share one restricted account
-  * Network access is open
-  * No disk quota per workspace.
-  * &rarr; Workspace currently not public
-  
-</div>
+![height:460px](assets/agentic-workspace-screenshot.png)
 
 ---
 
