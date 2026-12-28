@@ -882,6 +882,9 @@ In the hands-on, one node has no identifier: it could not be connected to anothe
 &rArr; Two fields were left empty on purpose: can you find them?
 
 <!-- The example graph has 3 genes, 3 proteins and 5 diseases.
+Layout question in part A: hierarchic fits best. It follows the edge direction, so genes are above their proteins, and the is_a chains become vertical.
+Participants may ask: (1) TP53 and MDM2 regulate each other, so one of the two arrows has to point upward. (2) "Cancer" is at the bottom, although ontologies are usually drawn with the general term at the top: is_a points from the specific to the general term. The layout direction can be switched to bottom-to-top.
+Other layouts: organic shows clusters, but not the direction. Tree does not fit: the graph has a loop, and breast_cancer has two incoming edges. Circular and radial hide the layers.
 Exercise part A: add CDKN1A and p21, show only the "encodes" edges, find the genes for hereditary neoplastic syndrome, look up a missing identifier.
 Exercise part B: diseases linked to a gene that MDM2 regulates, then only those that are a cancer.
 Warning for part B: the load cell deletes everything in the connected database, so use an empty one.
