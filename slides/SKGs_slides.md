@@ -706,15 +706,90 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 ---
 
-# Displaying SKGs
+# Displaying SKGs: show only what you need
+
+<div data-marpit-fragment>
+
+![center](assets/skg-displaying.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Colour by type: the picture shows the semantic layer, not only the connections
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Pictures are for exploring and explaining; answers come from queries
+
+</div>
+
+<div data-marpit-fragment>
+
+```python
+GraphWidget(graph=G)  # networkx
+g.show_cypher("MATCH (s)-[r]->(t) RETURN s, r, t")  # Neo4j
+```
+
+</div>
+
+<!-- Both code lines are from the notebook and use the yFiles widget; colour by type is node_color_mapping there. Position and distance usually mean nothing: the layout algorithm sets them, so do not read closeness as similarity. Beyond a few hundred nodes a drawing is rarely readable: filter first, or show a summary of which types are connected by which relationships. The widget may send anonymized usage and graph data to its maker (see the how-to), so take care with sensitive data. -->
 
 ---
 
 # Exploring an SKG: types, relationships, properties
 
+<div data-marpit-fragment>
+
+![center](assets/skg-exploring.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Start with the overview, then look at single nodes
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Queries need the exact names: `Gene` is not `gene`
+
+</div>
+
+<!-- This is the graph from the hands-on: 11 nodes, 11 relationships. Three questions to ask any graph you do not know yet. The middle picture is the most useful one: 11 relationships shrink to 4 patterns, and it stays readable for millions of nodes. Compare it with what you expect from the ontology: a missing or misspelled type or relationship shows up here first.
+In Cypher:
+Types: MATCH (n) RETURN labels(n)[0] AS type, count(*) AS count
+Connections: MATCH (a)-[r]->(b) RETURN DISTINCT labels(a)[0], type(r), labels(b)[0]
+or as a picture: CALL db.schema.visualization()
+Properties: MATCH (n:Gene) RETURN n LIMIT 1
+In networkx, the notebook counts the types with Counter. -->
+
 ---
 
-# The Cypher query language
+# The Cypher query language: draw what you look for
+
+<div data-marpit-fragment>
+
+![center](assets/cypher-pattern.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; `( )` is a node, `[ ]` a relationship, `->` the direction
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; `Gene` is a type from the graph, `g` is a name you choose
+
+</div>
+
+<!-- Read the query aloud: find genes that are associated with a disease, keep those where the disease is called "Breast cancer", return the names of the genes. The pattern is one of the four from the previous slide. WHERE d.name = 'Breast cancer' and (d:Disease {name: 'Breast cancer'}) do the same, the notebook uses the second form. Most common mistakes: a reversed arrow or a misspelled name; both give an empty result, not an error. Cypher comes from Neo4j, the ISO standard GQL (2024) is closely based on it. The counterpart for RDF graphs is SPARQL. -->
 
 ---
 
