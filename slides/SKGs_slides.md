@@ -830,17 +830,17 @@ In networkx, the notebook counts the types with Counter. -->
 
 <div data-marpit-fragment>
 
-&rArr; `[:is_a*0..]` follows any number of `is_a` steps, including none
+&rArr; This is reasoning: nobody entered the answer, it follows from data and a rule
 
 </div>
 
 <div data-marpit-fragment>
 
-&rArr; Neo4j does not know that `is_a` is transitive: we write the rule into the query
+&rArr; Neo4j does not know the rule, so we write it into the query: `[:is_a*0..]`
 
 </div>
 
-<!-- Nobody entered "BRCA1 is associated with cancer". It follows from the data and the ontology together. *0.. includes zero steps, so genes linked directly to Cancer would be found too; *1.. would miss them. An RDF store with reasoning can apply the rule by itself, because rdfs:subClassOf has a defined meaning there. Li-Fraumeni syndrome is not used here: MONDO classifies it as a hereditary neoplastic syndrome, not as a cancer. The answer depends on the ontology we choose. The notebook runs both queries. -->
+<!-- Nobody entered "BRCA1 is associated with cancer". It follows from the data and the ontology together, and the conclusion is guaranteed if both are correct. A language model that "reasons" writes plausible steps, without this guarantee; we come back to this in section 5. The rule: is_a is transitive, so [:is_a*0..] follows any number of is_a steps. *0.. includes zero steps, so genes linked directly to Cancer would be found too; *1.. would miss them. An RDF store with reasoning can apply the rule by itself, because rdfs:subClassOf has a defined meaning there. Li-Fraumeni syndrome is not used here: MONDO classifies it as a hereditary neoplastic syndrome, not as a cancer. The answer depends on the ontology we choose. The notebook runs both queries. -->
 
 ---
 
@@ -1369,6 +1369,28 @@ Testing: 20 to 30 questions with known answers, asked without and with the graph
 
 ---
 
+# Can I trust the answer?
+
+<div data-marpit-fragment>
+
+![center](assets/ai-trust.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; An SKG makes answers checkable, not automatically correct
+
+</div>
+
+<!-- Reasoning: over an ontology, the conclusion follows from rules, as in "Using the semantic layer in queries". The "reasoning" of a language model is generated text that can contain wrong steps.
+Explanation: query, facts and sources show where the facts come from. They do not explain why the model chose this query or these words.
+Uncertainty: the graph does not calculate it, but it can store it, e.g. a confidence value or the type of evidence on each edge. In the hands-on data this is the column evidence_code. If the language model says "I am 90 percent sure", this is a different matter and needs its own test.
+Responsibility: a graph passes on the bias of its sources, e.g. well-studied genes have more edges. Personal data needs a legal basis. Someone has to be responsible for the result.
+Only an overview: uncertainty quantification and responsible AI would each fill their own course. -->
+
+---
+
 
 
 <!-- _class: toc -->
@@ -1410,22 +1432,33 @@ The graph checks: this is the ontology check from section 5, and the strict mode
 
 ---
 
-<!-- _class: cols -->
+<!-- _footer: 'Ulusoy, 01/2027 · Graph created by Yasamin Fazeli' -->
 
-# Agentic workspace example: Social media sentiment
+# Social media: a graph from posts and hashtags
 
-![height:530px](assets/social-media-sentiment-graph.png)
+<div data-marpit-fragment>
 
-Social media sentiment graph: 
-
-* Connect user, post, emotion, and hashtag
-* Here example of tags that are connected with a positive emotion, together with their regions
-
-<div class="small">
-
-Created by Yasamin Fazeli
+![center](assets/example-social-media.svg)
 
 </div>
+
+<div data-marpit-fragment>
+
+&rArr; It connects posts, but the types have no specific meaning yet
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Real posts: may we store names, countries and emotions? Who decides?
+
+</div>
+
+<!-- Created by Yasamin Fazeli in the agentic workspace. Dataset: Social Media Sentiments Analysis Dataset, Kashish Parmar, Kaggle, CC0.
+The drawing shows three posts from the graph. "Positive" is the only thing that connects them: they share no user and no hashtag, and "fitness" and "fitnessgoals" are not linked.
+Meaning: the four types are only "named things" in Biolink, a biomedical ontology. Next step: ontologies that fit, e.g. SIOC for users and posts (http://rdfs.org/sioc/spec/) and Onyx for emotions (http://www.gsi.upm.es/ontologies/onyx/).
+Question to the audience, responsible AI: would you be allowed to do this with real posts? Points to collect: names together with country and emotion are personal data; the person did not agree to being labeled; the label can be wrong, for example with irony; "positive" depends on language and culture; users are identified by name only, so two people with the same name become one.
+This leads back to the slide "Can I trust the answer?". -->
 
 ---
 
@@ -1454,6 +1487,7 @@ Created by Yasamin Fazeli
 <!-- Schimmenti et al. 2025, University of Bologna and KNAW Humanities Cluster, Amsterdam.
 The Donation of Constantine: a decree in which Emperor Constantine supposedly gave the Pope authority over Rome. In the 15th century, Lorenzo Valla showed that its Latin fits the 8th century, not the 4th. Wikidata only says "historical forgery"; the debate is lost.
 The graph uses an ontology for scholarly interpretations (SEBI), which reuses PROV-O, known from section 4. The drawing is simplified and does not use the original terms.
+Uncertainty: the values in brackets are from the example output in the paper. The model reads from the text how confident the scholar is: "forgery" high, "8th century" medium. This records the uncertainty of the scholar, not of the language model.
 The authors collected 581 articles and report the test on 45 of them. Results (F1 score, 1 is perfect): metadata such as title and date 0.97 to 0.99, people and other entities 0.71 to 0.80, claims 0.66 to 0.75. The best model depends on the task. The authors say that a human still has to check the result.
 To discuss: in which fields do sources contradict each other, and what would you keep in the graph? -->
 
