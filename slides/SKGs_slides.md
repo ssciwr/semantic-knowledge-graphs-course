@@ -793,19 +793,76 @@ In networkx, the notebook counts the types with Counter. -->
 
 ---
 
-# Querying SKGs
+# Querying SKGs: from question to pattern
+
+<div data-marpit-fragment>
+
+![center](assets/skg-querying.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Longer question, longer path: no table joins needed
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; You only get what is stored: no gene is linked to `'Cancer'`
+
+</div>
+
+<!-- Let the audience say the path in words before showing the query: protein, encoded by a gene, associated with a disease. No protein is linked to a disease directly, the answer combines two facts. The arrow of "encodes" points left because we start at the protein; starting at the gene works as well. MDM2 is missing from the count because it has no disease in this graph; OPTIONAL MATCH would list it with 0. Last line: breast cancer is a cancer, but this query does not know that; the next slide shows how to use the semantic layer. -->
 
 ---
 
 # Using the semantic layer in queries
 
----
+- Which genes are associated with cancer?
 
-# Checking an SKG: quality and provenance
+<div data-marpit-fragment>
+
+![center](assets/skg-semantic-query.svg)
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; `[:is_a*0..]` follows any number of `is_a` steps, including none
+
+</div>
+
+<div data-marpit-fragment>
+
+&rArr; Neo4j does not know that `is_a` is transitive: we write the rule into the query
+
+</div>
+
+<!-- Nobody entered "BRCA1 is associated with cancer". It follows from the data and the ontology together. *0.. includes zero steps, so genes linked directly to Cancer would be found too; *1.. would miss them. An RDF store with reasoning can apply the rule by itself, because rdfs:subClassOf has a defined meaning there. Li-Fraumeni syndrome is not used here: MONDO classifies it as a hereditary neoplastic syndrome, not as a cancer. The answer depends on the ontology we choose. The notebook runs both queries. -->
 
 ---
 
 # Hands-on: working with an SKG
+
+- Open `notebooks/visualize_skg.ipynb`: 3 genes, 3 proteins, 5 diseases
+
+![center](assets/hands-on-steps.svg)
+
+&rArr; Run the cells in order, and try to predict each result first
+
+&rArr; Two entries are missing in the data: can you find them?
+
+<!-- Exercise part A: add CDKN1A and p21, show only the "encodes" edges, find the genes for hereditary neoplastic syndrome, look up a missing identifier.
+Exercise part B: diseases linked to a gene that MDM2 regulates, then only those that are a cancer.
+Warning for part B: the load cell deletes everything in the connected database, so use an empty one.
+Common problems: a frozen widget (run its cell again); KeyError 'NEO4J_URI' (credentials not set); "Unable to retrieve routing information" (wrong address or paused instance).
+In the notebook, "source" means the evidence for an edge, not its start node as on the slides.
+To discuss afterwards: which entries were missing, and how did you notice? This leads to the next slide. -->
+
+---
+
+# Checking an SKG: quality and provenance
 
 ---
 
