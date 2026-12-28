@@ -554,8 +554,8 @@
      cy="120"
      rx="42"
      ry="25"
-     fill="#cfe8d6"
-     stroke="#3a8a56"
+     fill="#c5d9f1"
+     stroke="#2f6db5"
      stroke-width="3"
      id="ellipse84" />
   <ellipse
@@ -564,7 +564,7 @@
      rx="42.6"
      ry="24.3"
      fill="none"
-     stroke="#3a8a56"
+     stroke="#2f6db5"
      stroke-width="1.5"
      id="ellipse85" />
   <ellipse
@@ -572,8 +572,8 @@
      cy="62"
      rx="54"
      ry="25"
-     fill="#cfe8d6"
-     stroke="#3a8a56"
+     fill="#d9cdea"
+     stroke="#6b4c9a"
      stroke-width="3"
      id="ellipse86" />
   <ellipse
@@ -582,7 +582,7 @@
      rx="54.6"
      ry="24.3"
      fill="none"
-     stroke="#3a8a56"
+     stroke="#6b4c9a"
      stroke-width="1.5"
      id="ellipse87" />
   <ellipse
@@ -590,8 +590,8 @@
      cy="180"
      rx="54"
      ry="25"
-     fill="#cfe8d6"
-     stroke="#3a8a56"
+     fill="#f5d9b5"
+     stroke="#c9741a"
      stroke-width="3"
      id="ellipse88" />
   <ellipse
@@ -600,7 +600,7 @@
      rx="54.6"
      ry="24.3"
      fill="none"
-     stroke="#3a8a56"
+     stroke="#c9741a"
      stroke-width="1.5"
      id="ellipse89" />
   <path

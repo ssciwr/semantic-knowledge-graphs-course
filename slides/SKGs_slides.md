@@ -222,7 +222,7 @@ CSV, TSV, XLSX, relational databases (SQL), HDF5, NetCDF
 
 <div data-marpit-fragment>
 
-&rArr; Links between tables machine-readable, but their meaning is not
+&rArr; Links between tables are machine-readable, but their meaning is not
 
 </div>
 
@@ -295,14 +295,14 @@ Dublin Core, DataCite (XML, JSON), Croissant (JSON-LD), CITATION.cff (YAML), TEI
 
 <div data-marpit-fragment>
 
-&rArr; Relationships and their meaning machine-readable
+&rArr; Relationships and their meaning are machine-readable
 
 </div>
 
 <div data-marpit-fragment>
 
 ```
-TTL, RDF, JSON-LD
+TTL, RDF/XML, JSON-LD
 ```
 </div>
 
@@ -321,9 +321,9 @@ TTL, RDF, JSON-LD
 - ★★★★ URIs to identify things: URI (uniform resource identifier)
 - ★★★★★ Linked to other data for context: LD (linked data)
 
-<!-- Linked data = how data is connected; open data = who may use it. Linked open data is both. Linked data can be closed, e.g. an internal hospital graph. Research data: csv on Zenodo with a CC BY license = 3 stars -->
+<!-- Five-star rating system by T. Berners-Lee. Linked data = how data is connected; open data = who may use it. Linked open data is both. Linked data can be closed, e.g. an internal hospital graph. Research data: csv on Zenodo with a CC BY license = 3 stars -->
 
-<!-- _footer: 'Ulusoy, 01/2027 · Image: M. Hausenblas, J. G. Kim, five-star Linked Open Data rating system by T. Berners-Lee, [5stardata.info](http://5stardata.info/en/), CC0, via [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=64408651)' -->
+<!-- _footer: 'Ulusoy, 01/2027 · Image: M. Hausenblas, J. G. Kim, [5stardata.info](http://5stardata.info/en/), CC0, via [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=64408651)' -->
 
 ---
 
@@ -347,6 +347,21 @@ TTL, RDF, JSON-LD
 
 ---
 
+<!-- _class: cols reverse-->
+
+# Knowledge encoded in a graph
+
+Biology for example is full of relationships:
+
+This protein binds to this receptor, this neurotransmitter is taken up by this transporter, this DNA sequence regulates the expression of this gene...
+
+Graphs are natural ways to express that.
+
+![height=330px](assets/12.png)
+
+
+---
+
 # A plain graph: only nodes and edges
 
 - No names or types
@@ -362,21 +377,6 @@ TTL, RDF, JSON-LD
 &rArr; Shows what is connected, but not what it is or why (*data only*)
 
 </div>
-
----
-
-<!-- _class: cols reverse-->
-
-# Knowledge encoded in a graph
-
-Biology for example is full of relationships:
-
-This protein binds to this receptor, this neurotransmitter is taken up by this transporter, this DNA sequence regulates the expression of this gene...
-
-Graphs are natural ways to express that.
-
-![height=330px](assets/12.png)
-
 
 ---
 
@@ -412,7 +412,7 @@ Graphs are natural ways to express that.
 <div data-marpit-fragment>
 
 &rArr; We can draw this conclusion, but a machine needs the semantic layer to do so
-&rArr; "things, not strings" (google): search for the real-world thing, not just the matching text, builds on semantic networks in AI and the Semantic Web
+&rArr; "things, not strings" (Google): search for the real-world thing, not just the matching text, builds on semantic networks in AI and the Semantic Web
 </div>
 
 ---
@@ -544,7 +544,19 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 </div>
 
-<!-- Knowledge graph: the facts, as in nodes.csv and edges.csv. Semantic layer: what the types and relationships mean, written down in an ontology. Together: every node is linked to its class, and the rule is applied to the facts. The dashed edge is new: Ada born_in UK is not in the data, it follows from it. This is the conclusion we drew ourselves on the "Why knowledge?" slide; now the machine can draw it. In practice the nodes also carry shared identifiers such as wd:Q84, so that the graph can be connected to other sources. -->
+<!-- Knowledge graph: the facts, as in nodes.csv and edges.csv. Semantic layer: what the types and relationships mean, written down in an ontology. Together: every node is linked to its class, and the rule is applied to the facts. The dashed edge is new: Ada born_in UK is not in the data, it follows from it. This is the conclusion we drew ourselves on the slide "Combining statements to draw conclusions"; now the machine can draw it. In practice the nodes also carry shared identifiers such as wd:Q84, so that the graph can be connected to other sources. -->
+
+---
+
+# Example: one question, many sources
+
+
+
+![height:500px](assets/semantic_knowledge_graph_people.png)
+<!--
+Graph: connects Alice, Heidelberg, the sensor, and the measurement.
+Semantic layer: knows that Asthma is a Respiratory Disease.
+Semantic knowledge graph: therefore allows the query to find Alice even though her record only says “Asthma.”!-->
 
 ---
 
@@ -584,18 +596,18 @@ RDFS, OWL, OBO; e.g. Gene Ontology, Biolink Model
 
 </div>
 
-<!-- Same facts in both: Ada was born in 1815 in London. RDF: everything is a triple, also the birth year, and names are URIs, so other sources can link to them. Property graph: nodes and edges carry their own key-value pairs; here the edge says where the fact comes from. That is easy in a property graph and takes extra triples in basic RDF. Comparison: typical use, not strict limits. A property graph can store URIs as IDs, and Neo4j can be extended to work with RDF. Rules: in RDF a reasoner can apply the ontology; in Neo4j we write the steps into the Cypher query, so Ada born_in UK does not appear by itself. In this course: property graph with Neo4j and Cypher. -->
+<!-- Same facts in both: Ada was born in 1815 in London. RDF: everything is a triple, also the birth year, and names are URIs, so other sources can link to them. Property graph: nodes and edges carry their own key-value pairs; here the edge says where the fact comes from. That is easy in a property graph and takes extra triples in basic RDF. Comparison: typical use, not strict limits. A property graph can store URIs as IDs, and Neo4j can be extended to work with RDF. Rules: in RDF a reasoner can apply the ontology; in Neo4j we write the steps into the Cypher query, so Ada born_in UK does not appear by itself. In this course: property graph, with networkx for everyone and Neo4j with Cypher as an option. -->
 
 ---
 
 <!-- _class: cols -->
 
-# Example: CROssBARv2, a unified biomedical knowledge graph 
+# Example: CROssBARv2, a biomedical knowledge graph 
 
 
 ![height:520px](assets/crossbar_workflow.png)
 
-- over 2,7M nodes / 12,7M relationships / 14 node types (proteins, genes, drugs, diseases, pathways, phenotypes, side effects) / 51 unique edge types
+- over 2.7M nodes / 12.7M relationships / 14 node types (proteins, genes, drugs, diseases, pathways, phenotypes, side effects) / 51 unique edge types
 - Consolidates data using standardized ontologies, rich metadata, and vector embeddings
 
 <div class="small">
@@ -606,23 +618,12 @@ CROssBARv2, Şen et al. · doi: 10.64898/2026.04.12.718028 · https://github.com
 </div>
 
 ---
-# CROssBAR-LLM: Natural-language queries into a SKG
+# CROssBAR-LLM: Natural-language queries into an SKG
 
 
 ![height:500px](assets/crossbar-llm.png)
 
 <!-- _footer: 'Ulusoy, 01/2027 · https://crossbarv2.hubiodatalab.com/llm ' -->
-
----
-# When are semantic knowledge graphs useful?
-
-
-
-![height:500px](assets/semantic_knowledge_graph_people.png)
-<!--
-Graph: connects Alice, Heidelberg, the sensor, and the measurement.
-Semantic layer: knows that Asthma is a Respiratory Disease.
-Semantic knowledge graph: therefore allows the query to find Alice even though her record only says “Asthma.”!-->
 
 ---
 <!-- _class: cols reverse -->
@@ -632,7 +633,7 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 - integrate heterogeneous sources: **global knowledge**
 - harmonize terminology: **semantic layer**
 - resolve overlapping/conflicting information: **information fusion**
-- build the semantic knowlege graph: **BioCypher**
+- build the semantic knowledge graph: **BioCypher**
 
 ![height:300px](assets/modularity-biocypher.png)
 
@@ -678,7 +679,7 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 </div>
 
-<!-- All three say: Ada, a person, was born in London, a city. Coloured: the terms that carry meaning. In the CSV they are only text, and a schema or ontology has to define them; in Turtle and JSON-LD they are URIs from schema.org. "..." = shortened: the prefixes in Turtle and the context in JSON-LD map the short names to full URIs. Turtle and JSON-LD are two ways to write the same RDF triples, so they can be converted into each other. From CSV to RDF we need a mapping: which column or value is which term? In BioCypher, the schema does this (section 4). When to use: CSV to load into networkx or Neo4j (hands-on), Turtle for ontologies and sharing, JSON-LD for web pages and metadata, e.g. Croissant. -->
+<!-- All three say: Ada, a person, was born in London, a city. Colored: the terms that carry meaning. In the CSV they are only text, and a schema or ontology has to define them; in Turtle and JSON-LD they are URIs from schema.org. "..." = shortened: the prefixes in Turtle and the context in JSON-LD map the short names to full URIs. Turtle and JSON-LD are two ways to write the same RDF triples, so they can be converted into each other. From CSV to RDF we need a mapping: which column or value is which term? In BioCypher, the schema does this (section 4). When to use: CSV to load into networkx or Neo4j (hands-on), Turtle for ontologies and sharing, JSON-LD for web pages and metadata, e.g. Croissant. -->
 
 ---
 
@@ -716,7 +717,7 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 <div data-marpit-fragment>
 
-&rArr; Colour by type: the picture shows the semantic layer, not only the connections
+&rArr; Color by type: the picture shows what things are, not only the connections
 
 </div>
 
@@ -735,7 +736,7 @@ g.show_cypher("MATCH (s)-[r]->(t) RETURN s, r, t")  # Neo4j
 
 </div>
 
-<!-- Both code lines are from the notebook and use the yFiles widget; colour by type is node_color_mapping there. Position and distance usually mean nothing: the layout algorithm sets them, so do not read closeness as similarity. Beyond a few hundred nodes a drawing is rarely readable: filter first, or show a summary of which types are connected by which relationships. The widget may send anonymized usage and graph data to its maker (see the how-to), so take care with sensitive data. -->
+<!-- Both code lines are from the notebook and use the yFiles widget; color by type is node_color_mapping there. Position and distance usually mean nothing: the layout algorithm sets them, so do not read closeness as similarity. Beyond a few hundred nodes a drawing is rarely readable: filter first, or show a summary of which types are connected by which relationships. The widget may send anonymized usage and graph data to its maker (see the how-to), so take care with sensitive data. -->
 
 ---
 
@@ -886,7 +887,6 @@ In the hands-on, one node has no identifier: it could not be connected to anothe
 Exercise part B: diseases linked to a gene that MDM2 regulates, then only those that are a cancer.
 Warning for part B: the load cell deletes everything in the connected database, so use an empty one.
 Common problems: a frozen widget (run its cell again); KeyError 'NEO4J_URI' (credentials not set); "Unable to retrieve routing information" (wrong address or paused instance).
-In the notebook, "source" means the evidence for an edge, not its start node as on the slides.
 The empty fields: the xref of the protein Mdm2 (UniProt:Q00987) and the source of "TP53 associated_with breast_cancer".
 To discuss afterwards: which fields were empty, and how did you notice? This leads to the next slide. -->
 
