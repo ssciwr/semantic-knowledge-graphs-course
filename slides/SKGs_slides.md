@@ -71,6 +71,10 @@ style: |
   .two img { max-width: 100%; }
   .small { font-size: 0.85em; line-height: 1.3; }
   .small p { margin: 0; }
+  /* section dividers: the overview with the current section in bold, all others greyed out */
+  section.toc li { color: #a3adbb; }
+  section.toc li + li { margin-top: 0.65em; } /* same spacing as on the overview slide */
+  section.toc li:has(strong), section.toc li strong { color: var(--title-color); }
 
 ---
 
@@ -112,7 +116,25 @@ CSV, JSON, identifiers, metadata, relationships between data entities -->
 
 ---
 
+<!-- _class: toc -->
 <!-- header: '1 · About data and data formats' -->
+<!-- _header: '' -->
+
+# Overview
+
+<div class="small">
+
+1. **About data and data formats**
+2. About knowledge graphs
+3. Working with SKGs
+4. Building SKGs
+5. Enhancing AI systems with SKGs
+6. Examples of SKGs in AI applications
+7. Summary
+
+</div>
+
+---
 
 # Unstructured data: information not readily accessible
 
@@ -305,7 +327,25 @@ TTL, RDF, JSON-LD
 
 ---
 
+<!-- _class: toc -->
 <!-- header: '2 · About knowledge graphs' -->
+<!-- _header: '' -->
+
+# Overview
+
+<div class="small">
+
+1. About data and data formats
+2. **About knowledge graphs**
+3. Working with SKGs
+4. Building SKGs
+5. Enhancing AI systems with SKGs
+6. Examples of SKGs in AI applications
+7. Summary
+
+</div>
+
+---
 
 # A plain graph: only nodes and edges
 
@@ -598,7 +638,25 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 
 ---
 
+<!-- _class: toc -->
 <!-- header: '3 · Working with SKGs' -->
+<!-- _header: '' -->
+
+# Overview
+
+<div class="small">
+
+1. About data and data formats
+2. About knowledge graphs
+3. **Working with SKGs**
+4. Building SKGs
+5. Enhancing AI systems with SKGs
+6. Examples of SKGs in AI applications
+7. Summary
+
+</div>
+
+---
 
 # Data formats for SKGs
 
@@ -635,9 +693,27 @@ Semantic knowledge graph: therefore allows the query to find Alice even though h
 # Hands-on: working with an SKG
 
 ---
-<!-- _class: cols reverse -->
 
+<!-- _class: toc -->
 <!-- header: '4 · Building SKGs' -->
+<!-- _header: '' -->
+
+# Overview
+
+<div class="small">
+
+1. About data and data formats
+2. About knowledge graphs
+3. Working with SKGs
+4. **Building SKGs**
+5. Enhancing AI systems with SKGs
+6. Examples of SKGs in AI applications
+7. Summary
+
+</div>
+
+---
+<!-- _class: cols reverse -->
 
 # Building the graph with BioCypher ...
 
@@ -824,9 +900,27 @@ The BioCypher MCP lets an agent guide and execute the BioCypher workflow for the
 
 ---
 
-<!-- _class: cols -->
-
+<!-- _class: toc -->
 <!-- header: '6 · Examples of SKGs in AI applications' -->
+<!-- _header: '' -->
+
+# Overview
+
+<div class="small">
+
+1. About data and data formats
+2. About knowledge graphs
+3. Working with SKGs
+4. Building SKGs
+5. Enhancing AI systems with SKGs
+6. **Examples of SKGs in AI applications**
+7. Summary
+
+</div>
+
+---
+
+<!-- _class: cols -->
 
 # Agentic workspace example: Social media sentiment
 
