@@ -25,10 +25,10 @@ It loads its example graph from `nodes.csv` and `edges.csv` in [`notebooks/data/
 
 ## Option A: visualize a networkx graph locally
 
-Install (about 16 MB download):
+Install (`jupyterlab` can be left out if you already have Jupyter; the rest is about 16 MB):
 
 ```bash
-pip install yfiles-jupyter-graphs networkx
+pip install jupyterlab yfiles-jupyter-graphs networkx
 ```
 
 Minimal example:
@@ -64,7 +64,7 @@ Use this if you want to write Cypher queries (e.g. `MATCH`) and see the resultin
 2. Install:
 
    ```bash
-   pip install yfiles-jupyter-graphs-for-neo4j neo4j
+   pip install jupyterlab yfiles-jupyter-graphs-for-neo4j neo4j
    ```
 
 3. Set the credentials as environment variables before starting Jupyter, so they do not end up in the notebook:
